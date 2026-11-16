@@ -28,6 +28,10 @@ Family-specific:
   * Modified RCC_CSR1 LSEDRV bit width in stm32c031 (#1337)
   * Strip `EXTI_` prefix from EXTI register names in stm32c051/91/92 (#1337)
 
+* C5:
+  * Added new STM32C5 device family
+  * Added archive v1.0
+
 * F0:
   * Updated reset values for multiple registers in the stm32f0x1/2/8 SVD files (#1274)
   * Updated reset values for multiple registers in the stm32f0x0 SVD file
