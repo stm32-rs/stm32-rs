@@ -73,6 +73,24 @@ DMA1:
   _include:
     - fields/dma/v1.yaml
     - collect/dma/v1.yaml
+  _add:
+    _interrupts:
+      DMA1_CH7:
+        description: DMA1 channel 7 interrupt
+        value: 17
+      DMA1_CH8:
+        description: DMA1 channel 8 interrupt
+        value: 96
+
+DMA2:
+  _add:
+    _interrupts:
+      DMA2_CH7:
+        description: DMA2 channel 7 interrupt
+        value: 98
+      DMA2_CH8:
+        description: DMA2 channel 8 interrupt
+        value: 99
 
 DMAMUX:
   _include:
