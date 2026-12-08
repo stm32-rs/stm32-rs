@@ -1,0 +1,14 @@
+# Remove VDDIO2 / USB voltage monitoring fields not present on G031/41/51/61/81
+
+CR2:
+  _modify:
+    "?~PVMENDAC":
+      description: DAC supply voltage monitoring enable
+  _delete:
+    - PVMENUSB
+    - IOSV
+    - USV
+
+SR2:
+  _delete:
+    - PVMOUSB

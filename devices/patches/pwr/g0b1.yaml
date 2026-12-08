@@ -1,0 +1,26 @@
+# STM32G0B1 / STM32G0C1 PWR fixes (RM0444 Rev 6, Section 4.4)
+
+_modify:
+  CR2:
+    resetValue: 0x00000100
+
+CR2:
+  _modify:
+    PVMENDAC:
+      description: DAC supply voltage monitoring enable
+  _delete:
+    - PVMENUSB
+    - IOSV
+    - USV
+  _add:
+    PVM_VDDIO2:
+      description: VDDIO2 supply voltage monitoring
+      bitOffset: 8
+      bitWidth: 3
+
+SR2:
+  _modify:
+    PVMOUSB:
+      name: PVMOVDDIO2
+      description: VDDIO2 supply voltage monitoring output flag
+      bitOffset: 13

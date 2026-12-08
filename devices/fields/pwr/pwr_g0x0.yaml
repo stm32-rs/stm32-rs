@@ -1,0 +1,13 @@
+_include:
+  - pwr_g0_common.yaml
+
+CR1:
+  LPMS:
+    Stop0: [0, Stop 0 mode]
+    Stop1: [1, Stop 1 mode]
+    Standby: [3, Standby mode]
+
+"?~CR2":
+  USV:
+    Disabled: [0, USB supply isolated]
+    Enabled: [1, USB supply enabled]

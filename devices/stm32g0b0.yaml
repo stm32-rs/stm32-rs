@@ -77,6 +77,10 @@ IWDG:
     - patches/16bit.yaml
     - fields/iwdg/iwdg_with_WINR.yaml
 
+PWR:
+  _include:
+    - fields/pwr/pwr_g0x0.yaml
+
 RCC:
   _modify:
     PLLSYSCFGR:

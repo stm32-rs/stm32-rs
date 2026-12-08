@@ -1,0 +1,57 @@
+_include:
+  - pwr_g0_common.yaml
+
+CR1:
+  LPMS:
+    Stop0: [0, Stop 0 mode]
+    Stop1: [1, Stop 1 mode]
+    Standby: [3, Standby mode]
+    Shutdown: [4, Shutdown mode]
+
+CR2:
+  "?~PVM_VDDIO2":
+    Disabled: [0, "Monitoring disabled; I/Os in isolation mode"]
+    Enabled: [1, "Monitoring enabled; I/Os enabled or in isolation mode according to VDDIO2 level"]
+    Bypassed: [6, "Monitoring bypassed; I/Os enabled"]
+  "?~PVMENDAC":
+    Disabled: [0, DAC supply voltage monitoring disabled]
+    Enabled: [1, DAC supply voltage monitoring enabled]
+  PVDRT:
+    V2_1: [0, VPVDR0 (around 2.1 V)]
+    V2_2: [1, VPVDR1 (around 2.2 V)]
+    V2_5: [2, VPVDR2 (around 2.5 V)]
+    V2_6: [3, VPVDR3 (around 2.6 V)]
+    V2_7: [4, VPVDR4 (around 2.7 V)]
+    V2_9: [5, VPVDR5 (around 2.9 V)]
+    V3_0: [6, VPVDR6 (around 3.0 V)]
+    PVD_IN: [7, External input analog voltage PVD_IN (compared internally to VREFINT)]
+  PVDFT:
+    V2_0: [0, VPVDF0 (around 2.0 V)]
+    V2_2: [1, VPVDF1 (around 2.2 V)]
+    V2_4: [2, VPVDF2 (around 2.4 V)]
+    V2_5: [3, VPVDF3 (around 2.5 V)]
+    V2_6: [4, VPVDF4 (around 2.6 V)]
+    V2_8: [5, VPVDF5 (around 2.8 V)]
+    V2_9: [6, VPVDF6 (around 2.9 V)]
+  PVDE:
+    Disabled: [0, Programmable voltage detector disabled]
+    Enabled: [1, Programmable voltage detector enabled]
+
+CR3:
+  ENB_ULP:
+    Disabled: [0, Supply voltage monitored continuously in Stop and Standby modes]
+    Enabled: [1, Supply voltage sampled periodically in Stop and Standby modes]
+  RRS:
+    PowerOff: [0, SRAM unpowered in Standby mode (contents lost)]
+    PowerOn: [1, SRAM powered by low-power regulator in Standby mode (contents retained)]
+
+SR2:
+  "?~PVMODAC":
+    Ready: [0, VDDA ready (above PVM threshold)]
+    NotReady: [1, VDDA not ready (below PVM threshold)]
+  "?~PVMOVDDIO2":
+    Ready: [0, VDDIO2 ready (above 1.2 V threshold)]
+    NotReady: [1, VDDIO2 not ready (below 1.2 V threshold)]
+  PVDO:
+    Above: [0, VDD is above the selected PVD threshold]
+    Below: [1, VDD is below the selected PVD threshold]

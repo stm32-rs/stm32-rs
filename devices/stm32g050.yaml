@@ -79,6 +79,14 @@ IWDG:
     - patches/16bit.yaml
     - fields/iwdg/iwdg_with_WINR.yaml
 
+PWR:
+  _delete:
+    - CR2
+  _include:
+    - patches/pwr/g0_no_wkup3_pe_pf3_13.yaml
+    - patches/pwr/g0_3x_4x_5x_6x_pucr.yaml
+    - fields/pwr/pwr_g0x0.yaml
+
 RCC:
   _include:
     - patches/rcc/g0x0_delete.yaml

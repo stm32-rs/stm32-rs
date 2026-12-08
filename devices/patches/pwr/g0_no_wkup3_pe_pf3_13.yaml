@@ -1,0 +1,32 @@
+# Remove WKUP3, Port E pull-up/down registers, and Port F[13:3] pull-up/down bits
+# for STM32G0 devices without WKUP3 / Port E / extended Port F (all except G0Bx/G0Cx)
+
+_delete:
+  - PUCRE
+  - PDCRE
+
+CR3:
+  _delete:
+    - EWUP3
+
+CR4:
+  _delete:
+    - WP3
+
+SR1:
+  _delete:
+    - WUF3
+
+SCR:
+  _delete:
+    - CWUF3
+
+PUCRF:
+  _delete:
+    - "PU[3-9]"
+    - "PU1[0-3]"
+
+PDCRF:
+  _delete:
+    - "PD[3-9]"
+    - "PD1[0-3]"
