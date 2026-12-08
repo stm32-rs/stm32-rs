@@ -36,6 +36,9 @@ Family-specific:
 * F7:
   * F74, F75: Add fields to DBGMCU.CR (#1260) and SYSCFG (#1265)
 
+* G0:
+  * CRS: Add missing CRS peripheral to STM32G0B1 and STM32G0C1
+
 * G4:
   * Update archive to v3.0
   * UART: remove missing fields, derive UART/LPUART from USART (#1247)

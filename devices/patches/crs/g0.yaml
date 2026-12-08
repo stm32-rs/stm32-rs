@@ -1,0 +1,144 @@
+# Clock recovery system (CRS) for STM32G0B1 and STM32G0C1 (RM0444 Rev 6, Section 6.7)
+
+_add:
+  CRS:
+    description: Clock recovery system
+    groupName: CRS
+    baseAddress: 0x40006C00
+    addressBlock:
+      offset: 0x0
+      size: 0x400
+      usage: registers
+    registers:
+      CR:
+        description: CRS control register
+        addressOffset: 0x0
+        size: 0x20
+        access: read-write
+        resetValue: 0x00004000
+        fields:
+          TRIM:
+            description: HSI48 oscillator smooth trimming
+            bitOffset: 8
+            bitWidth: 7
+          SWSYNC:
+            description: Generate software SYNC event
+            bitOffset: 7
+            bitWidth: 1
+          AUTOTRIMEN:
+            description: Automatic trimming enable
+            bitOffset: 6
+            bitWidth: 1
+          CEN:
+            description: Frequency error counter enable
+            bitOffset: 5
+            bitWidth: 1
+          ESYNCIE:
+            description: Expected SYNC interrupt enable
+            bitOffset: 3
+            bitWidth: 1
+          ERRIE:
+            description: Synchronization or trimming error interrupt enable
+            bitOffset: 2
+            bitWidth: 1
+          SYNCWARNIE:
+            description: SYNC warning interrupt enable
+            bitOffset: 1
+            bitWidth: 1
+          SYNCOKIE:
+            description: SYNC event OK interrupt enable
+            bitOffset: 0
+            bitWidth: 1
+      CFGR:
+        description: CRS configuration register
+        addressOffset: 0x4
+        size: 0x20
+        access: read-write
+        resetValue: 0x2022BB7F
+        fields:
+          SYNCPOL:
+            description: SYNC polarity selection
+            bitOffset: 31
+            bitWidth: 1
+          SYNCSRC:
+            description: SYNC signal source selection
+            bitOffset: 28
+            bitWidth: 2
+          SYNCDIV:
+            description: SYNC divider
+            bitOffset: 24
+            bitWidth: 3
+          FELIM:
+            description: Frequency error limit
+            bitOffset: 16
+            bitWidth: 8
+          RELOAD:
+            description: Counter reload value
+            bitOffset: 0
+            bitWidth: 16
+      ISR:
+        description: CRS interrupt and status register
+        addressOffset: 0x8
+        size: 0x20
+        access: read-only
+        resetValue: 0x00000000
+        fields:
+          FECAP:
+            description: Frequency error capture
+            bitOffset: 16
+            bitWidth: 16
+          FEDIR:
+            description: Frequency error direction
+            bitOffset: 15
+            bitWidth: 1
+          TRIMOVF:
+            description: Trimming overflow or underflow
+            bitOffset: 10
+            bitWidth: 1
+          SYNCMISS:
+            description: SYNC missed
+            bitOffset: 9
+            bitWidth: 1
+          SYNCERR:
+            description: SYNC error
+            bitOffset: 8
+            bitWidth: 1
+          ESYNCF:
+            description: Expected SYNC flag
+            bitOffset: 3
+            bitWidth: 1
+          ERRF:
+            description: Error flag
+            bitOffset: 2
+            bitWidth: 1
+          SYNCWARNF:
+            description: SYNC warning flag
+            bitOffset: 1
+            bitWidth: 1
+          SYNCOKF:
+            description: SYNC event OK flag
+            bitOffset: 0
+            bitWidth: 1
+      ICR:
+        description: CRS interrupt flag clear register
+        addressOffset: 0xC
+        size: 0x20
+        access: read-write
+        resetValue: 0x00000000
+        fields:
+          ESYNCC:
+            description: Expected SYNC clear flag
+            bitOffset: 3
+            bitWidth: 1
+          ERRC:
+            description: Error clear flag
+            bitOffset: 2
+            bitWidth: 1
+          SYNCWARNC:
+            description: SYNC warning clear flag
+            bitOffset: 1
+            bitWidth: 1
+          SYNCOKC:
+            description: SYNC event OK clear flag
+            bitOffset: 0
+            bitWidth: 1
