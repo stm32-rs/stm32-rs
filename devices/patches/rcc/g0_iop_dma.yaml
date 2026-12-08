@@ -1,0 +1,26 @@
+IOPRSTR:
+  _strip: IOP
+  _prefix: GPIO
+
+IOPENR:
+  _strip: IOP
+  _prefix: GPIO
+
+IOPSMENR:
+  _strip: IOP
+  _prefix: GPIO
+
+AHBRSTR:
+  _modify:
+    DMARST:
+      name: DMA1RST
+
+AHBENR:
+  _modify:
+    DMAEN:
+      name: DMA1EN
+
+AHBSMENR:
+  _modify:
+    DMASMEN:
+      name: DMA1SMEN
