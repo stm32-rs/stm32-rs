@@ -35,6 +35,10 @@ CRC:
     - patches/crc/add_dr8.yaml
     - fields/crc/v3_idr32.yaml
 
+CRS:
+  _include:
+    - fields/crs/crs_trim7.yaml
+
 DAC:
   _strip: DAC_
   _include:
@@ -245,6 +249,7 @@ WWDG:
     - fields/wwdg/wwdg_v2.yaml
 
 _include:
+  - patches/crs/g0.yaml
   - patches/nvic/2_prio_bits.yaml
   - patches/dma/g0_dma2_5ch.yaml
   - patches/tim/group.yaml
