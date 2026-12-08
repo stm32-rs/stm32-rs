@@ -62,6 +62,11 @@ EXTI:
   _include:
     - patches/exti/exti_rename.yaml
     - fields/exti/exti_g0.yaml
+  _delete:
+    _interrupts:
+      # in v1.5 the PVD interrupt was moved to PWR
+      # but for this part they forgot to remove it from EXTI
+      - PVD
 
 FLASH:
   _include:
@@ -102,7 +107,12 @@ LPUART1:
     - patches/usart/rename_CR1_ISR_enabled_disabled.yaml
     - fields/usart/v4/lp_wl.yaml
 
-PWR: {}
+PWR:
+  _include:
+    - patches/pwr/g0_no_vddio2.yaml
+    - patches/pwr/g0_no_wkup3_pe_pf3_13.yaml
+    - patches/pwr/g0_3x_4x_5x_6x_pucr.yaml
+    - fields/pwr/pwr_g0x1.yaml
 
 RCC:
   _include:

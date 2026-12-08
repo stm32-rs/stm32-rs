@@ -100,7 +100,31 @@ LPUART:
     - patches/usart/rename_CR2_DATAINV_field.yaml
     - fields/usart/v4/lp_wl.yaml
 
-PWR: {}
+PWR:
+  _modify:
+    CR1:
+      resetValue: 0x00000208
+  CR2:
+    _add:
+      PVMENDAC:
+        description: DAC supply voltage monitoring enable
+        bitOffset: 7
+        bitWidth: 1
+  CR3:
+    _modify:
+      ULPEN:
+        name: ENB_ULP
+        description: Ultra-low-power enable
+  SR2:
+    _add:
+      PVMODAC:
+        description: VDDA monitoring output flag
+        bitOffset: 15
+        bitWidth: 1
+  _include:
+    - patches/pwr/g0_no_wkup3_pe_pf3_13.yaml
+    - patches/pwr/g0_7x_8x_pucr.yaml
+    - fields/pwr/pwr_g0x1.yaml
 
 RCC:
   _include:

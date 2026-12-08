@@ -108,7 +108,18 @@ LPUART:
     - patches/usart/rename_CR2_DATAINV_field.yaml
     - fields/usart/v4/lp_wl.yaml
 
-PWR: {}
+PWR:
+  CR2:
+    _delete:
+      - PVMENDAC
+  SR2:
+    _delete:
+      - PVMODAC
+  _include:
+    - patches/pwr/g0_no_vddio2.yaml
+    - patches/pwr/g0_no_wkup3_pe_pf3_13.yaml
+    - patches/pwr/g0_3x_4x_5x_6x_pucr.yaml
+    - fields/pwr/pwr_g0x1.yaml
 
 RCC:
   _include:

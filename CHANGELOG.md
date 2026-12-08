@@ -38,6 +38,8 @@ Family-specific:
 
 * G0:
   * CRS: Add missing CRS peripheral to STM32G0B1 and STM32G0C1
+  * PWR: Fix registers, fields, and reset values across all STM32G0 devices and add field descriptions
+  * EXTI: Remove duplicate PVD interrupt on STM32G051 and STM32G061
 
 * G4:
   * Update archive to v3.0
