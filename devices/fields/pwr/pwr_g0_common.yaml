@@ -1,0 +1,84 @@
+CR1:
+  LPR:
+    MainMode: [0, Voltage regulator in Main mode]
+    LowPowerMode: [1, Voltage regulator in low-power mode]
+  VOS:
+    Range1: [1, Range 1 (1.2 V)]
+    Range2: [2, Range 2 (1.0 V)]
+  DBP:
+    Disabled: [0, Access to RTC and backup registers disabled]
+    Enabled: [1, Access to RTC and backup registers enabled]
+  FPD_LPSLP:
+    Idle: [0, Flash memory idle during Low-power sleep mode]
+    PowerDown: [1, Flash memory powered down during Low-power sleep mode]
+  FPD_LPRUN:
+    Idle: [0, Flash memory idle during Low-power run mode]
+    PowerDown: [1, Flash memory powered down during Low-power run mode]
+  FPD_STOP:
+    Idle: [0, Flash memory idle during Stop mode]
+    PowerDown: [1, Flash memory powered down during Stop mode]
+
+CR3:
+  EIWUL:
+    Disabled: [0, Internal wakeup line disabled]
+    Enabled: [1, Internal wakeup line enabled]
+  APC:
+    Disabled: [0, PWR_PUCRx and PWR_PDCRx configurations are not applied to the I/Os]
+    Enabled: [1, PWR_PUCRx and PWR_PDCRx configurations are applied to the I/Os]
+  "EWUP[1-6]":
+    Disabled: [0, External wakeup pin WKUPx disabled]
+    Enabled: [1, External wakeup pin WKUPx enabled]
+
+CR4:
+  VBRS:
+    R5k: [0, Charge VBAT through a 5 kOhm resistor]
+    R1_5k: [1, Charge VBAT through a 1.5 kOhm resistor]
+  VBE:
+    Disabled: [0, VBAT battery charging disabled]
+    Enabled: [1, VBAT battery charging enabled]
+  "WP[1-6]":
+    RisingEdge: [0, Detection on high level (rising edge)]
+    FallingEdge: [1, Detection on low level (falling edge)]
+
+SR1:
+  WUFI:
+    Clear: [0, All internal wakeup sources are cleared]
+    Wakeup: [1, Wakeup detected on the internal wakeup line]
+  SBF:
+    Clear: [0, The device did not enter Standby mode]
+    Standby: [1, The device entered Standby mode]
+  "WUF[1-6]":
+    Clear: [0, No wakeup event detected on WKUPx]
+    Wakeup: [1, Wakeup event detected on WKUPx]
+
+SR2:
+  VOSF:
+    Ready: [0, Regulator is ready in the selected voltage range]
+    Change: [1, Regulator output voltage is changing to the required voltage level]
+  REGLPF:
+    Main: [0, Core domain supplied from main regulator (MR)]
+    LowPower: [1, Core domain supplied from low-power regulator (LPR)]
+  REGLPS:
+    NotReady: [0, Low-power regulator is not ready]
+    Ready: [1, Low-power regulator is ready]
+  FLASH_RDY:
+    PowerDown: [0, Flash memory in power-down]
+    Ready: [1, Flash memory ready to be accessed]
+
+SCR:
+  CSBF:
+    _write:
+      Clear: [1, Clear standby flag SBF in PWR_SR1]
+  "CWUF[1-6]":
+    _write:
+      Clear: [1, Clear wakeup flag WUFx in PWR_SR1]
+
+"PUCR[A-F]":
+  "PU*":
+    Disabled: [0, Pull-up disabled]
+    Enabled: [1, Pull-up enabled]
+
+"PDCR[A-F]":
+  "PD*":
+    Disabled: [0, Pull-down disabled]
+    Enabled: [1, Pull-down enabled]

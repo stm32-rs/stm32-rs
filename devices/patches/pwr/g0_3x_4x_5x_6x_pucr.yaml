@@ -1,0 +1,24 @@
+# Reserved Port C and Port D pull-up/down bits on STM32G03x/G04x/G05x/G06x
+# (RM0444 Section 4.4.12-4.4.15 & RM0454: PC[5:0], PC[12:8], PD[15:4] are reserved)
+
+PUCRC:
+  _delete:
+    - "PU[0-5]"
+    - "PU[8-9]"
+    - "PU1[0-2]"
+
+PDCRC:
+  _delete:
+    - "PD[0-5]"
+    - "PD[8-9]"
+    - "PD1[0-2]"
+
+PUCRD:
+  _delete:
+    - "PU[4-9]"
+    - "PU1[0-5]"
+
+PDCRD:
+  _delete:
+    - "PD[4-9]"
+    - "PD1[0-5]"

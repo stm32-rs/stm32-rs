@@ -110,7 +110,10 @@ LPUART1:
     - patches/usart/rename_CR1_ISR_enabled_disabled.yaml
     - fields/usart/v4/lp_wl.yaml
 
-PWR: {}
+PWR:
+  _include:
+    - patches/pwr/g0b1.yaml
+    - fields/pwr/pwr_g0x1.yaml
 
 RCC:
   _include:

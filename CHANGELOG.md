@@ -36,6 +36,10 @@ Family-specific:
 * F7:
   * F74, F75: Add fields to DBGMCU.CR (#1260) and SYSCFG (#1265)
 
+* G0:
+  * PWR: Fix registers, fields, and reset values across all STM32G0 devices and add field descriptions
+  * EXTI: Remove duplicate PVD interrupt on STM32G051 and STM32G061
+
 * G4:
   * Update archive to v3.0
   * UART: remove missing fields, derive UART/LPUART from USART (#1247)
