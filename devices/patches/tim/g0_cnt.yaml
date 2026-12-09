@@ -1,0 +1,60 @@
+# Counter widths, UIFCPY access, and ARR reset values across STM32G0 timers
+# (RM0444 Rev 6 Sections 21-25 and RM0454 Rev 5 Sections 15-19).
+
+"?~TIM2":
+  _delete:
+    _registers:
+      - CNT_ALTERNATE5
+  _modify:
+    ARR:
+      resetValue: 0xFFFFFFFF
+  _include:
+    - v2/add_uifcpy.yaml
+
+TIM3:
+  _delete:
+    _registers:
+      - CNT_ALTERNATE5
+  _include:
+    - v2/add_uifcpy.yaml
+  "CNT,CNT16":
+    _modify:
+      "?~CNT_L":
+        name: CNT
+        description: Counter value
+        access: read-write
+    _delete:
+      - CNT_H
+  ARR:
+    _modify:
+      "?~ARR_L":
+        name: ARR
+        description: Auto-reload value
+      "?~ARR":
+        bitWidth: 16
+    _delete:
+      - ARR_H
+  CCR?:
+    _modify:
+      "CCR,CCR?,CCR?_L":
+        name: CCR
+        description: Capture/Compare value
+        bitWidth: 16
+    _delete:
+      - CCR?_H
+
+"?~TIM6":
+  CNT:
+    _modify:
+      CNT:
+        access: read-write
+      UIFCPY:
+        access: read-only
+
+TIM14:
+  CNT:
+    _modify:
+      CNT:
+        access: read-write
+      UIFCPY:
+        access: read-only
