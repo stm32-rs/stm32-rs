@@ -1,0 +1,24 @@
+# Fix USB DRD FS register fields on STM32G0B1 and STM32G0C1
+# (RM0444 Rev 6 Section 37.6).
+
+CHEP?R:
+  _add:
+    THREE_ERR_TX:
+      description: Three errors for an OUT or SETUP transaction
+      bitOffset: 27
+      bitWidth: 2
+      access: read-write
+    THREE_ERR_RX:
+      description: Three errors for an IN transaction
+      bitOffset: 29
+      bitWidth: 2
+      access: read-write
+
+CNTR:
+  _modify:
+    L1RESUME:
+      name: L1RES
+    L2RESUME:
+      name: L2RES
+    RESETM:
+      name: RST_DCONM

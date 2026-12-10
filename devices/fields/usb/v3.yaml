@@ -1,24 +1,50 @@
-# Fixes duplicate enum values
+# USB DRD FS field definitions (C0, G0, H5, U0)
 CNTR:
   USBRST:
     NoEffect: [0, No effect]
     Reset: [1, USB core is under reset / USB reset driven]
+  PDWN:
+    Disabled: [0, Exit power down]
+    Enabled: [1, Enter power down mode]
+  SUSPRDY:
+    Normal: [0, Normal operation]
+    Suspended: [1, Suspend state effective]
   SUSPEN:
     NoEffect: [0, No effect]
     Suspend: [1, Enter L1/L2 suspend]
+  L2RES:
+    NoEffect: [0, No effect]
+    WakeupResume: [1, Send L2 remote wake-up / resume signaling]
   "L1RESUME,L1RES":
     NoEffect: [0, No effect]
     WakeupResume: [1, Send 50us remote-wakeup signaling to host / Send L1 resume signaling to device]
+  "L1REQM,ESOFM,SOFM,RST_DCONM,SUSPM,WKUPM,ERRM,PMAOVRM,CTRM,THR512M,DDISCM":
+    Disabled: [0, Interrupt disabled]
+    Enabled: [1, Interrupt enabled]
+  HOST:
+    Device: [0, USB Device mode]
+    Host: [1, USB Host mode]
 LPMCSR:
+  LPMEN:
+    Disabled: [0, LPM support disabled]
+    Enabled: [1, LPM support enabled]
   LPMACK:
     Nyet: [0, The valid LPM Token will be NYET / NYET answer]
     Ack: [1, The valid LPM Token will be ACK / ACK answer]
+  REMWAKE:
+    Disabled: [0, Remote wake-up not enabled in last ACKed LPM token]
+    Enabled: [1, Remote wake-up enabled in last ACKed LPM token]
 CHEP?R:
   _modify:
     DTOG[RT]X:
       access: read-write
     STAT[RT]X:
       access: read-write
+    # SETUP is read-only in Device mode, but set by software in Host mode
+    # to initiate a SETUP transaction on a control channel.
+    SETUP:
+      access: read-write
+  EA: [0, 0xF]
   STATTX:
     _read:
       Disabled: [0, All transmission requests addressed to this endpoint/channel are ignored.]
@@ -74,16 +100,40 @@ CHEP?R:
   VTRX:
     _W0C:
       Clear: [0, Clear flag]
+  DEVADDR: [0, 0x7F]
   NAK:
     _W0C:
       Clear: [0, Clear flag]
+  LS_EP:
+    FullSpeed: [0, Full-speed endpoint]
+    LowSpeed: [1, Low-speed endpoint]
   ERR_TX:
     _W0C:
       Clear: [0, Clear flag]
   ERR_RX:
     _W0C:
       Clear: [0, Clear flag]
+  "THREE_ERR_TX,THREE_ERR_RX":
+    _read:
+      LessThan3: [0, Less than 3 consecutive errors received]
+      Timeout: [1, 3 errors received; last error is timeout error]
+      Data: [2, 3 errors received; last error is data CRC error]
+      Protocol: [3, 3 errors received; last error is protocol error]
+    _W0C:
+      Clear: [0, Clear error field]
 ISTR:
+  "?~DDISC":
+    _read:
+      NotDisconnected: [0, No device disconnection detected]
+      Disconnected: [1, Device disconnection detected]
+    _W0C:
+      Clear: [0, Clear flag]
+  DCON_STAT:
+    Disconnected: [0, No device connected]
+    Connected: [1, FS or LS device connected to the host]
+  LS_DCON:
+    FullSpeed: [0, Full-speed device or no device connected]
+    LowSpeed: [1, Low-speed device connection detected]
   THR512:
     _read:
       NotReached: [0, 512 bytes threshold not reached]
@@ -143,3 +193,31 @@ ISTR:
   DIR:
     To: [0, Data transmitted by the USB peripheral to the host PC]
     From: [1, Data received by the USB peripheral from the host PC]
+FNR:
+  LCK:
+    Unlocked: [0, Frame timer not locked]
+    Locked: [1, Frame timer locked after at least two consecutive SOF packets]
+DADDR:
+  ADD: [0, 0x7F]
+  EF:
+    Disabled: [0, USB device disabled]
+    Enabled: [1, USB device enabled]
+BCDR:
+  "BCDEN,DCDEN,PDEN,SDEN":
+    Disabled: [0, Mode disabled]
+    Enabled: [1, Mode enabled]
+  "?~DCDET":
+    NotDetected: [0, Data lines contact not detected]
+    Detected: [1, Data lines contact detected]
+  PDET:
+    NoBCD: [0, No BCD support detected]
+    BCD: [1, BCD support detected]
+  SDET:
+    CDP: [0, Charging Downstream Port (CDP) detected]
+    DCP: [1, Dedicated Charging Port (DCP) detected]
+  PS2DET:
+    Normal: [0, Normal port detected]
+    PS2: [1, PS2 port or proprietary charger detected]
+  DPPU_DPD:
+    Disabled: [0, Pull-up (Device) or pull-down (Host) disabled]
+    Enabled: [1, DP pull-up (Device) or DP/DM pull-down (Host) enabled]

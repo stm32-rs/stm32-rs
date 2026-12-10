@@ -13,6 +13,7 @@
 * Add `V` to device name of `STM32H743/53` v-series
 * Add GPIO for WB0/N6/MP1
 * Read/write F0/F1/F2/F4/L0/L1/C0/F3/F7/G0/H7/L4/L5/U0/WB/WL TIM 16-bit registers by word 
+* Fix USB DRD FS CHEPnR.SETUP access, THREE_ERR_TX/RX and ISTR.DDISC W0C flags, and expand field enums for C0/G0/H5/U0
 
 Family-specific:
 
@@ -41,6 +42,7 @@ Family-specific:
   * I2C: Rename shared IRQ 24 from I2C2 to I2C2_I2C3 on STM32G0B0
   * CRS: Add missing CRS peripheral to STM32G0B1 and STM32G0C1
   * PWR: Fix registers, fields, and reset values across all STM32G0 devices and add field descriptions
+  * USB: Add missing CHEPnR.THREE_ERR_TX/RX fields on STM32G0B1/G0C1, normalize CNTR field names, and add missing USB interrupt on STM32G0B0
   * EXTI: Remove duplicate PVD interrupt on STM32G051 and STM32G061
   * EXTI: Add PE variant to EXTICRx on STM32G0B0/B1/C1 and normalize RTSR1/FTSR1/SWIER1 field names (RTx/FTx/SWIx)
   * RCC: Fix CCIPR2.USBSEL enum values and normalize GPIOx/DMA1 enable and reset field names
