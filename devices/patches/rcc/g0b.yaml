@@ -1,7 +1,14 @@
 # G0Bx/G0Cx parts
 
+_include:
+  - g0_common.yaml
+
+APBSMENR1:
+  _modify:
+    "?~CRSSSMEN":
+      name: CRSSMEN
+
 CCIPR:
   _modify:
     I2S2SEL:
       name: I2C2SEL
-

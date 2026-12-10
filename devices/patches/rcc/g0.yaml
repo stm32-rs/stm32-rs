@@ -1,8 +1,19 @@
-# G0 parts other that G0Bx/G0Cx
+# G0 parts other than G0Bx/G0Cx
 
-_modify:
-  PLLSYSCFGR:
-    name: PLLCFGR
+_include:
+  - g0_common.yaml
+
+IOPRSTR:
+  _delete:
+    - GPIOERST
+
+IOPENR:
+  _delete:
+    - GPIOEEN
+
+IOPSMENR:
+  _delete:
+    - GPIOESMEN
 
 CFGR:
   _delete:

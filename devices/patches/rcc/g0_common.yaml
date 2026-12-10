@@ -1,0 +1,69 @@
+# Common RCC fixes across all STM32G0x0 (RM0454) and STM32G0x1 (RM0444) devices
+
+_modify:
+  "?~PLLSYSCFGR":
+    name: PLLCFGR
+  CR:
+    resetValue: 0x00000500
+  ICSCR:
+    resetValue: 0x00004000
+  AHBENR:
+    resetValue: 0x00000100
+  IOPSMENR:
+    resetValue: 0x0000003F
+  AHBSMENR:
+    resetValue: 0x00051303
+  APBSMENR2:
+    resetValue: 0x0017D801
+
+CR:
+  _modify:
+    HSIRDY:
+      access: read-only
+    HSERDY:
+      access: read-only
+    PLLRDY:
+      access: read-only
+
+CFGR:
+  _modify:
+    MCOSEL:
+      bitWidth: 4
+      access: read-write
+    MCOPRE:
+      bitWidth: 4
+      access: read-write
+
+PLLCFGR:
+  _modify:
+    PLLN:
+      bitWidth: 7
+
+CIER:
+  _modify:
+    "?~PLLSYSRDYIE":
+      name: PLLRDYIE
+
+CIFR:
+  _modify:
+    "?~PLLSYSRDYF":
+      name: PLLRDYF
+
+CICR:
+  _modify:
+    "?~PLLSYSRDYC":
+      name: PLLRDYC
+
+BDCR:
+  _modify:
+    LSERDY:
+      access: read-only
+    LSECSSD:
+      access: read-only
+
+CSR:
+  _modify:
+    LSIRDY:
+      access: read-only
+    "*RSTF":
+      access: read-only

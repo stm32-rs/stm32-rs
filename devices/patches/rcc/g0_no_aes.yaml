@@ -1,5 +1,20 @@
+AHBRSTR:
+  _delete:
+    - AESRST
+    - RNGRST
+
+AHBENR:
+  _delete:
+    - AESEN
+    - RNGEN
+
+AHBSMENR:
+  _delete:
+    - AESSMEN
+    - RNGSMEN
+
 CCIPR:
   _delete:
-    # these are only present on parts with AES support
+    # these are only present on parts with AES/RNG support
     - RNGDIV
     - RNGSEL

@@ -124,13 +124,9 @@ PWR:
     - fields/pwr/pwr_g0x1.yaml
 
 RCC:
-  CCIPR2:
-    _modify:
-      USBSEL:
-        # mistakenly set to 1 upstream
-        bitWidth: 2
   _include:
     - patches/rcc/g0b.yaml
+    - patches/rcc/g0b1.yaml
     - fields/rcc/rcc_g0b1.yaml
     - fields/rcc/rcc_g0x1_aes.yaml
 

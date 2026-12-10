@@ -1,7 +1,20 @@
-_delete: CCIPR2
+_delete:
+  _registers:
+    - CCIPR2
+
+_modify:
+  APBSMENR1:
+    resetValue: 0x18EEEF36
+
+PLLCFGR:
+  _delete:
+    - PLLQ
+    - PLLQEN
+
 AHBRSTR:
   _delete:
     - DMA2RST
+
 APBRSTR1:
   _delete:
     - TIM4RST
@@ -9,9 +22,11 @@ APBRSTR1:
     - SPI3RST
     - I2C3RST
     - USBRST
+
 AHBENR:
   _delete:
     - DMA2EN
+
 APBENR1:
   _delete:
     - TIM4EN
@@ -19,9 +34,11 @@ APBENR1:
     - SPI3EN
     - I2C3EN
     - USBEN
+
 AHBSMENR:
   _delete:
     - DMA2SMEN
+
 APBSMENR1:
   _delete:
     - TIM4SMEN
@@ -29,3 +46,9 @@ APBSMENR1:
     - SPI3SMEN
     - I2C3SMEN
     - USBSMEN
+
+CCIPR:
+  _delete:
+    - TIM1SEL
+    - TIM15SEL
+    - USART3SEL

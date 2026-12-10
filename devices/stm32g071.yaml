@@ -136,18 +136,6 @@ RCC:
     - fields/rcc/rcc_g0.yaml
     - fields/rcc/rcc_g0x1.yaml
     - fields/rcc/rcc_g0x1_cec.yaml
-  AHBRSTR:
-    _delete:
-      - AESRST
-      - RNGRST
-  AHBENR:
-    _delete:
-      - AESEN
-      - RNGEN
-  AHBSMENR:
-    _delete:
-      - AESSMEN
-      - RNGSMEN
 
 RTC:
   _include:

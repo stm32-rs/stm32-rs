@@ -44,6 +44,7 @@ Family-specific:
   * EXTI: Remove duplicate PVD interrupt on STM32G051 and STM32G061
   * EXTI: Add PE variant to EXTICRx on STM32G0B0/B1/C1 and normalize RTSR1/FTSR1/SWIER1 field names (RTx/FTx/SWIx)
   * RCC: Fix CCIPR2.USBSEL enum values and normalize GPIOx/DMA1 enable and reset field names
+  * RCC: Fix MCOPRE/MCOSEL/PLLN widths and access, per-device peripheral clock/reset/mux fields, status flag access, reset values, and MCO enums for STM32G0
 
 * G4:
   * Update archive to v3.0

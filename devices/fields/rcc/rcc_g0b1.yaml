@@ -14,6 +14,9 @@ CR:
     Enabled: [1, HSI48 oscillator enabled]
 CRRCR:
   HSI48CAL: [0, 0x1FF]
+CFGR:
+  "MCOSEL,MCO2SEL":
+    HSI48: [0b0010, HSI48 oscillator clock selected]
 CCIPR2:
   USBSEL:
     HSI48: [0b00, HSI48 clock selected]
