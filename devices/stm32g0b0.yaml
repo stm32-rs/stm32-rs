@@ -71,6 +71,13 @@ I2C1:
   _include:
     - fields/i2c/v2.yaml
 
+I2C2:
+  _modify:
+    _interrupts:
+      I2C2:
+        name: I2C2_I2C3
+        description: I2C2 and I2C3 global interrupt
+
 IWDG:
   _strip: IWDG_
   _include:
