@@ -5,6 +5,11 @@ _include:
   - AB_common.yaml
   - m.yaml
 
+CR2:
+  # No synchronous mode on LPUART: CR2 bits 11:5 are reserved
+  _delete:
+    - CLKEN
+
 ISR:
   CMCF:
 BRR:
