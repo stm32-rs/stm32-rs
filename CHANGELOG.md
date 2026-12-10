@@ -37,6 +37,7 @@ Family-specific:
   * F74, F75: Add fields to DBGMCU.CR (#1260) and SYSCFG (#1265)
 
 * G0:
+  * I2C: Rename shared IRQ 24 from I2C2 to I2C2_I2C3 on STM32G0B0
   * CRS: Add missing CRS peripheral to STM32G0B1 and STM32G0C1
   * PWR: Fix registers, fields, and reset values across all STM32G0 devices and add field descriptions
   * EXTI: Remove duplicate PVD interrupt on STM32G051 and STM32G061
