@@ -1,0 +1,19 @@
+# G0B1/G0C1 parts
+
+_modify:
+  APBSMENR1:
+    resetValue: 0xFFFFFFB7
+
+CIER:
+  _add:
+    HSI48RDYIE:
+      description: HSI48 ready interrupt enable
+      bitOffset: 2
+      bitWidth: 1
+      access: read-write
+
+CCIPR2:
+  _modify:
+    USBSEL:
+      # mistakenly set to 1 on G0C1 upstream
+      bitWidth: 2

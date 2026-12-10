@@ -1,0 +1,88 @@
+# Add missing DAC1, TIM6, TIM7, and TIM15 RCC bits on STM32G051 and STM32G061
+# (RM0444 Table 1 & §5.4.11-12, §5.4.15-16, §5.4.19-21)
+
+APBRSTR1:
+  _add:
+    TIM6RST:
+      description: TIM6 timer reset
+      bitOffset: 4
+      bitWidth: 1
+      access: read-write
+    TIM7RST:
+      description: TIM7 timer reset
+      bitOffset: 5
+      bitWidth: 1
+      access: read-write
+    DAC1RST:
+      description: DAC1 interface reset
+      bitOffset: 29
+      bitWidth: 1
+      access: read-write
+
+APBRSTR2:
+  _add:
+    TIM15RST:
+      description: TIM15 timer reset
+      bitOffset: 16
+      bitWidth: 1
+      access: read-write
+
+APBENR1:
+  _add:
+    TIM6EN:
+      description: TIM6 timer clock enable
+      bitOffset: 4
+      bitWidth: 1
+      access: read-write
+    TIM7EN:
+      description: TIM7 timer clock enable
+      bitOffset: 5
+      bitWidth: 1
+      access: read-write
+    DAC1EN:
+      description: DAC1 interface clock enable
+      bitOffset: 29
+      bitWidth: 1
+      access: read-write
+
+APBENR2:
+  _add:
+    TIM15EN:
+      description: TIM15 timer clock enable
+      bitOffset: 16
+      bitWidth: 1
+      access: read-write
+
+APBSMENR1:
+  _add:
+    TIM6SMEN:
+      description: TIM6 timer clock enable during Sleep mode
+      bitOffset: 4
+      bitWidth: 1
+      access: read-write
+    TIM7SMEN:
+      description: TIM7 timer clock enable during Sleep mode
+      bitOffset: 5
+      bitWidth: 1
+      access: read-write
+    DAC1SMEN:
+      description: DAC1 interface clock enable during Sleep and Stop modes
+      bitOffset: 29
+      bitWidth: 1
+      access: read-write
+
+APBSMENR2:
+  _add:
+    TIM15SMEN:
+      description: TIM15 timer clock enable during Sleep mode
+      bitOffset: 16
+      bitWidth: 1
+      access: read-write
+
+CCIPR:
+  _add:
+    TIM15SEL:
+      description: TIM15 clock source selection
+      bitOffset: 24
+      bitWidth: 1
+      access: read-write

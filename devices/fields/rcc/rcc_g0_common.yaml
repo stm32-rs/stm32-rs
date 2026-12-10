@@ -103,7 +103,7 @@ CCIPR:
     SYSCLK: [0b00, System clock selected]
     PLLP: [0b01, PLLPCLK clock selected]
     HSI16: [0b10, HSI16 clock selected]
-  "TIM15SEL,TIM1SEL":
+  "?~TIM1*SEL":
     TIMP: [0, TIMPCLK clock selected]
     PLLQ: [1, PLLQCLK clock selected]
   # I2C2I2S1SEL handled in rcc_g0.yaml or rcc_g0b.yaml
@@ -133,7 +133,7 @@ BDCR:
     NoClock: [0b00, No clock selected]
     LSE: [0b01, LSE clock selected]
     LSI: [0b10, LSI clock selected]
-    HSE32: [0b11, HSI clock divided by 32 selected]
+    HSE32: [0b11, HSE clock divided by 32 selected]
   LSECSSD:
     NoFailure: [0, No failure detected]
     Failure: [1, Failure detected]

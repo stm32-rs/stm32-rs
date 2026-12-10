@@ -90,12 +90,12 @@ PWR:
     - fields/pwr/pwr_g0x0.yaml
 
 RCC:
-  _modify:
-    PLLSYSCFGR:
-      name: PLLCFGR
   _include:
     - patches/rcc/g0b.yaml
     - fields/rcc/rcc_g0b.yaml
+  _modify:
+    APBSMENR1:
+      resetValue: 0x18EEEF36
 
 RTC:
   _strip: RTC_

@@ -93,8 +93,8 @@ PWR:
 
 RCC:
   _include:
-    - patches/rcc/g0x0_delete.yaml
     - patches/rcc/g0.yaml
+    - patches/rcc/g0x0_delete.yaml
     - fields/rcc/rcc_g0.yaml
   APBRSTR1:
     _delete:
@@ -107,7 +107,7 @@ RCC:
       - USART[34]SMEN
   CCIPR:
     _delete:
-      - USART3SEL
+      - USART2SEL
 
 RTC:
   _strip: RTC_
