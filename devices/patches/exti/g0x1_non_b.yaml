@@ -1,0 +1,8 @@
+# Remove reserved IM20, IM22, and IM24 bits on STM32G031..STM32G081
+# (RM0444 Rev 6 Section 13.5.12: IM24, IM22, and IM20 are STM32G0B1/G0C1-only).
+
+IMR1:
+  _delete:
+    - IM20
+    - IM22
+    - IM24

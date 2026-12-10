@@ -1,0 +1,13 @@
+# Add missing EM22 and EM24 bits to EXTI_EMR1 on STM32G0B0
+# (RM0454 Rev 5 Section 12.5.8).
+
+EMR1:
+  _add:
+    EM22:
+      description: CPU wakeup with event mask on event input 22
+      bitOffset: 22
+      bitWidth: 1
+    EM24:
+      description: CPU wakeup with event mask on event input 24
+      bitOffset: 24
+      bitWidth: 1
