@@ -1,0 +1,18 @@
+# Align GPIO field names with RM0444 Rev 6 (Section 7.5) and RM0454 Rev 5 (Section 6.4).
+# AFRL and AFRH already use AFSEL0..AFSEL15 across all STM32G0 SVDs.
+
+MODER:
+  _strip: MODER
+  _prefix: MODE
+OSPEEDR:
+  _strip: OSPEEDR
+  _prefix: OSPEED
+PUPDR:
+  _strip: PUPDR
+  _prefix: PUPD
+IDR:
+  _strip: IDR
+  _prefix: ID
+ODR:
+  _strip: ODR
+  _prefix: OD
