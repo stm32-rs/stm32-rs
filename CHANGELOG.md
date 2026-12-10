@@ -40,6 +40,8 @@ Family-specific:
   * CRS: Add missing CRS peripheral to STM32G0B1 and STM32G0C1
   * PWR: Fix registers, fields, and reset values across all STM32G0 devices and add field descriptions
   * EXTI: Remove duplicate PVD interrupt on STM32G051 and STM32G061
+  * EXTI: Add PE variant to EXTICRx on STM32G0B0/B1/C1 and normalize RTSR1/FTSR1/SWIER1 field names (RTx/FTx/SWIx)
+  * RCC: Fix CCIPR2.USBSEL enum values and normalize GPIOx/DMA1 enable and reset field names
 
 * G4:
   * Update archive to v3.0

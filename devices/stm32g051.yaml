@@ -56,6 +56,7 @@ DMAMUX:
 EXTI:
   _include:
     - patches/exti/exti_rename.yaml
+    - patches/exti/g0_rt_ft_swi.yaml
     - fields/exti/exti_g0.yaml
   _delete:
     _interrupts:
@@ -112,6 +113,7 @@ PWR:
 RCC:
   _include:
     - patches/rcc/g0.yaml
+    - patches/rcc/g0_iop_dma.yaml
     - patches/rcc/g0_no_aes.yaml
     - fields/rcc/rcc_g0.yaml
     - fields/rcc/rcc_g0x1.yaml
