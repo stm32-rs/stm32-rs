@@ -81,13 +81,14 @@ FLASH:
 
 GPIO[AB]:
   _include:
+    - patches/gpio/g0.yaml
     - fields/gpio/gpio_g0_l0.yaml
-    - collect/gpio/v2.yaml
+    - collect/gpio/v2r.yaml
 
 GPIO[A]:
-  _include: collect/gpio/gpioa_afr.yaml
+  _include: collect/gpio/gpioa_afsel.yaml
 GPIO[B]:
-  _include: collect/gpio/v2_derive.yaml
+  _include: collect/gpio/v2r_derive.yaml
 
 I2C1:
   _strip: I2C_
