@@ -202,9 +202,21 @@ TIM3:
     - collect/tim/ccr.yaml
 
 TIM6:
+  _modify:
+    _interrupts:
+      TIM6_DAC:
+        name: TIM6_DAC_LPTIM1
+        description: TIM6, DAC and LPTIM1 global interrupt
   _include:
     - patches/tim/v2/tim6.yaml
     - fields/tim/v2/tim6.yaml
+
+TIM7:
+  _modify:
+    _interrupts:
+      TIM7:
+        name: TIM7_LPTIM2
+        description: TIM7 and LPTIM2 global interrupt
 
 TIM14:
   _include:
@@ -224,11 +236,23 @@ TIM15:
     - collect/tim/ccr.yaml
 
 TIM16:
+  _modify:
+    _interrupts:
+      TIM16:
+        name: TIM16_FDCAN_IT0
+        description: TIM16 and FDCAN_IT0 global interrupt
   _include:
     - patches/tim/v2/tim16.yaml
     - patches/tim/v2/oc1m.yaml
     - fields/tim/v2/tim16.yaml
     - collect/tim/ccr.yaml
+
+TIM17:
+  _modify:
+    _interrupts:
+      TIM17:
+        name: TIM17_FDCAN_IT1
+        description: TIM17 and FDCAN_IT1 global interrupt
 
 UCPD1:
   _strip: UCPD_

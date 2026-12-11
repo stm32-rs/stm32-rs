@@ -203,6 +203,13 @@ TIM6:
     - patches/tim/v2/tim6.yaml
     - fields/tim/v2/tim6.yaml
 
+TIM7:
+  _modify:
+    _interrupts:
+      TIM7:
+        name: TIM7_LPTIM2
+        description: TIM7 and LPTIM2 global interrupt
+
 TIM14:
   _include:
     - patches/tim/v2/tim13.yaml
