@@ -179,8 +179,12 @@ TIM1:
     - patches/tim/v2/oc2m.yaml
     - patches/tim/v2/oc3m.yaml
     - patches/tim/v2/oc5m_bit3.yaml
+    - patches/tim/g0_or1.yaml
     - fields/tim/v2/tim1.yaml
     - fields/tim/tim_uifremap.yaml
+    - fields/tim/g0/tim1.yaml
+    - fields/tim/g0/comp12.yaml
+    - fields/tim/g0/comp3.yaml
     - collect/tim/ccr.yaml
   _modify:
     _interrupts:
@@ -194,9 +198,14 @@ TIM2:
     - patches/tim/ts.yaml
     - patches/tim/v2/oc1m1.yaml
     - patches/tim/g0_tim2_cnt.yaml
+    - patches/tim/g0_or1.yaml
     - fields/tim/v2/tim2.yaml
     - fields/tim/tim_uifremap.yaml
     - fields/tim/g0_tim2_cnt.yaml
+    - fields/tim/g0/tim2.yaml
+    - fields/tim/g0/comp12.yaml
+    - fields/tim/g0/comp3.yaml
+    - fields/tim/g0/tim2_mco.yaml
     - collect/tim/ccr.yaml
 
 TIM3:
@@ -212,8 +221,12 @@ TIM3:
     - patches/tim/tim_ccrx_16bit.yaml
     - patches/tim/v2/oc1m1.yaml
     - patches/tim/g0_tim3_cnt.yaml
+    - patches/tim/g0_or1.yaml
     - fields/tim/v2/tim3.yaml
     - fields/tim/tim_uifremap.yaml
+    - fields/tim/g0/tim3.yaml
+    - fields/tim/g0/comp12.yaml
+    - fields/tim/g0/comp3.yaml
     - collect/tim/ccr.yaml
 
 TIM6:
@@ -242,6 +255,8 @@ TIM14:
     - patches/tim/g0_cnt_uifcpy_ro.yaml
     - fields/tim/v2/tim13.yaml
     - fields/tim/tim_uifremap.yaml
+    - fields/tim/g0/tim14.yaml
+    - fields/tim/g0/mco2.yaml
     - collect/tim/ccr.yaml
 
 TIM15:
@@ -253,6 +268,8 @@ TIM15:
     - patches/tim/v2/oc2m.yaml
     - fields/tim/v2/tim15.yaml
     - fields/tim/tim_uifremap.yaml
+    - fields/tim/g0/tim15.yaml
+    - fields/tim/g0/tim15_tim2.yaml
     - collect/tim/ccr.yaml
 
 TIM1[67]:
@@ -269,6 +286,9 @@ TIM16:
       TIM16:
         name: TIM16_FDCAN_IT0
         description: TIM16 and FDCAN_IT0 global interrupt
+  _include:
+    - fields/tim/g0/tim16.yaml
+    - fields/tim/g0/mco2.yaml
 
 TIM17:
   _modify:
@@ -277,6 +297,9 @@ TIM17:
         name: TIM17_FDCAN_IT1
         description: TIM17 and FDCAN_IT1 global interrupt
   _include:
+    - fields/tim/g0/tim17.yaml
+    - fields/tim/g0/mco2.yaml
+    - fields/tim/g0/tim17_hsi48.yaml
     - collect/tim/g0_tim17.yaml
 
 UCPD1:

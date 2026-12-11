@@ -73,6 +73,7 @@ Family-specific:
   * SPI: Add missing I2SCFGR.ASTRTEN field, fix CR2 and I2SPR reset values, normalize RXCRC/TXCRC field names and register descriptions, and remove undocumented HWCFGR/VERR/IPIDR/SIDR registers across STM32G0
   * SPI: Remove non-existent I2SCFGR, I2SPR, and SR.UDR/CHSIDE from SPI-only SPI2 (STM32G030..G081) and SPI3 (STM32G0B0/G0B1/G0C1) while deriving shared SPI registers from SPI1
   * TIM: Align TIM2/TIM3/TIM4 CNT and CNT16/CNT32 alternate-register widths, make CNT.UIFCPY read-only, add UIFREMAP/UIFCPY enums, and add TIM6/TIM7 CNT16 safe range
+  * TIM: Add MMS/MMS2, SMS/TS/OCCS, BDTR/AF1/AF2 break, CCR5, per-die OR1/ETRSEL/TISEL mux enums, and DCR/DMAR safe ranges for STM32G0
 
 * G4:
   * Update archive to v3.0

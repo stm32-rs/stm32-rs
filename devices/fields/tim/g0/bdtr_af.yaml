@@ -1,0 +1,73 @@
+BDTR:
+  BKF:
+    NoFilter: [0, "No filter, sampling is done at fDTS"]
+    FCK_INT_N2: [1, "fSAMPLING=fCK_INT, N=2"]
+    FCK_INT_N4: [2, "fSAMPLING=fCK_INT, N=4"]
+    FCK_INT_N8: [3, "fSAMPLING=fCK_INT, N=8"]
+    FDTS_Div2_N6: [4, "fSAMPLING=fDTS/2, N=6"]
+    FDTS_Div2_N8: [5, "fSAMPLING=fDTS/2, N=8"]
+    FDTS_Div4_N6: [6, "fSAMPLING=fDTS/4, N=6"]
+    FDTS_Div4_N8: [7, "fSAMPLING=fDTS/4, N=8"]
+    FDTS_Div8_N6: [8, "fSAMPLING=fDTS/8, N=6"]
+    FDTS_Div8_N8: [9, "fSAMPLING=fDTS/8, N=8"]
+    FDTS_Div16_N5: [10, "fSAMPLING=fDTS/16, N=5"]
+    FDTS_Div16_N6: [11, "fSAMPLING=fDTS/16, N=6"]
+    FDTS_Div16_N8: [12, "fSAMPLING=fDTS/16, N=8"]
+    FDTS_Div32_N5: [13, "fSAMPLING=fDTS/32, N=5"]
+    FDTS_Div32_N6: [14, "fSAMPLING=fDTS/32, N=6"]
+    FDTS_Div32_N8: [15, "fSAMPLING=fDTS/32, N=8"]
+  "?~BK2F":
+    NoFilter: [0, "No filter, sampling is done at fDTS"]
+    FCK_INT_N2: [1, "fSAMPLING=fCK_INT, N=2"]
+    FCK_INT_N4: [2, "fSAMPLING=fCK_INT, N=4"]
+    FCK_INT_N8: [3, "fSAMPLING=fCK_INT, N=8"]
+    FDTS_Div2_N6: [4, "fSAMPLING=fDTS/2, N=6"]
+    FDTS_Div2_N8: [5, "fSAMPLING=fDTS/2, N=8"]
+    FDTS_Div4_N6: [6, "fSAMPLING=fDTS/4, N=6"]
+    FDTS_Div4_N8: [7, "fSAMPLING=fDTS/4, N=8"]
+    FDTS_Div8_N6: [8, "fSAMPLING=fDTS/8, N=6"]
+    FDTS_Div8_N8: [9, "fSAMPLING=fDTS/8, N=8"]
+    FDTS_Div16_N5: [10, "fSAMPLING=fDTS/16, N=5"]
+    FDTS_Div16_N6: [11, "fSAMPLING=fDTS/16, N=6"]
+    FDTS_Div16_N8: [12, "fSAMPLING=fDTS/16, N=8"]
+    FDTS_Div32_N5: [13, "fSAMPLING=fDTS/32, N=5"]
+    FDTS_Div32_N6: [14, "fSAMPLING=fDTS/32, N=6"]
+    FDTS_Div32_N8: [15, "fSAMPLING=fDTS/32, N=8"]
+  BKBID:
+    Input: [0, Break input BRK in input mode]
+    Bidirectional: [1, Break input BRK in bidirectional mode]
+  "?~BK2BID":
+    Input: [0, Break input BRK2 in input mode]
+    Bidirectional: [1, Break input BRK2 in bidirectional mode]
+  BKDSRM:
+    Armed: [0, Break input BRK is armed]
+    Disarmed: [1, Break input BRK is disarmed]
+  "?~BK2DSRM":
+    Armed: [0, Break input BRK2 is armed]
+    Disarmed: [1, Break input BRK2 is disarmed]
+AF1:
+  BKINE:
+    Disabled: [0, BKIN input disabled]
+    Enabled: [1, BKIN input enabled]
+  BKINP:
+    NotInverted: [0, Input polarity not inverted]
+    Inverted: [1, Input polarity inverted]
+  "?~BKCMP?E":
+    Disabled: [0, COMPx input disabled]
+    Enabled: [1, COMPx input enabled]
+  "?~BKCMP?P":
+    NotInverted: [0, Input polarity not inverted]
+    Inverted: [1, Input polarity inverted]
+"?~AF2":
+  BK2INE:
+    Disabled: [0, BKIN2 input disabled]
+    Enabled: [1, BKIN2 input enabled]
+  BK2INP:
+    NotInverted: [0, Input polarity not inverted]
+    Inverted: [1, Input polarity inverted]
+  "?~BK2CMP?E":
+    Disabled: [0, COMPx input disabled]
+    Enabled: [1, COMPx input enabled]
+  "?~BK2CMP?P":
+    NotInverted: [0, Input polarity not inverted]
+    Inverted: [1, Input polarity inverted]

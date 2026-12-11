@@ -1,0 +1,49 @@
+_include:
+  - mms_smcr.yaml
+  - bdtr_af.yaml
+CR2:
+  MMS2:
+    Reset: [0, The UG bit from the TIMx_EGR register is used as trigger output (TRGO2)]
+    Enable: [1, "The counter enable signal, CNT_EN, is used as trigger output (TRGO2)"]
+    Update: [2, The update event is selected as trigger output (TRGO2)]
+    ComparePulse:
+      [
+        3,
+        "The trigger output sends a positive pulse when the CC1IF flag is to be set, as soon as a capture or compare match occurs (TRGO2)",
+      ]
+    CompareOC1: [4, OC1REFC signal is used as trigger output (TRGO2)]
+    CompareOC2: [5, OC2REFC signal is used as trigger output (TRGO2)]
+    CompareOC3: [6, OC3REFC signal is used as trigger output (TRGO2)]
+    CompareOC4: [7, OC4REFC signal is used as trigger output (TRGO2)]
+    CompareOC5: [8, OC5REFC signal is used as trigger output (TRGO2)]
+    CompareOC6: [9, OC6REFC signal is used as trigger output (TRGO2)]
+    PulseOC4: [10, OC4REFC rising or falling edges generate pulses on TRGO2]
+    PulseOC6: [11, OC6REFC rising or falling edges generate pulses on TRGO2]
+    RisingOC4_6: [12, OC4REFC or OC6REFC rising edges generate pulses on TRGO2]
+    RisingOC4_FallingOC6: [13, OC4REFC rising or OC6REFC falling edges generate pulses on TRGO2]
+    RisingOC5_6: [14, OC5REFC or OC6REFC rising edges generate pulses on TRGO2]
+    RisingOC5_FallingOC6: [15, OC5REFC rising or OC6REFC falling edges generate pulses on TRGO2]
+SMCR:
+  TS2:
+    Normal: [0, "Trigger selection uses TS[2:0]"]
+CCR5:
+  "GC5C1,GC5C2,GC5C3":
+    Disabled: [0, No effect of OC5REF on OCxREFC]
+    Enabled: [1, OCxREFC is the logical AND of OCxREFC and OC5REF]
+DMAR:
+  DMAB: [0, 0xFFFFFFFF]
+AF1:
+  ETRSEL:
+    Legacy: [0, ETR legacy mode]
+    ADC1_AWD1: [3, ADC1 AWD1]
+    ADC1_AWD2: [4, ADC1 AWD2]
+    ADC1_AWD3: [5, ADC1 AWD3]
+TISEL:
+  TI1SEL:
+    Selected: [0, TIM1_CH1 input]
+  TI2SEL:
+    Selected: [0, TIM1_CH2 input]
+  "?~TI3SEL":
+    Selected: [0, TIM1_CH3 input]
+  TI4SEL:
+    Selected: [0, TIM1_CH4 input]
