@@ -198,6 +198,43 @@ TIM14:
     - collect/tim/ccr.yaml
 
 TIM15:
+  _add:
+    AF1:
+      displayName: AF1
+      description: alternate function option register 1
+      addressOffset: 0x60
+      size: 32
+      access: read-write
+      resetValue: 0x00000001
+      fields:
+        BKINE:
+          description: BRK BKIN input enable
+          bitOffset: 0
+          bitWidth: 1
+          access: read-write
+        BKINP:
+          description: BRK BKIN input polarity
+          bitOffset: 9
+          bitWidth: 1
+          access: read-write
+    TISEL:
+      displayName: TISEL
+      description: input selection register
+      addressOffset: 0x68
+      size: 32
+      access: read-write
+      resetValue: 0x00000000
+      fields:
+        TI1SEL:
+          description: selects TI1[0] to TI1[15] input
+          bitOffset: 0
+          bitWidth: 4
+          access: read-write
+        TI2SEL:
+          description: selects TI2[0] to TI2[15] input
+          bitOffset: 8
+          bitWidth: 4
+          access: read-write
   _include:
     - patches/tim/v2/tim15.yaml
     - patches/tim/sms.yaml
@@ -242,3 +279,4 @@ _include:
   - patches/dma/g0_dma1_7ch_only.yaml
   - patches/tim/g0.yaml
   - patches/tim/g0_no_comp.yaml
+  - patches/tim/g0_tisel_ti3.yaml
