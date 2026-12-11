@@ -5,6 +5,42 @@ _modify:
     groupName: TIM
 
 TIM1:
+  _delete:
+    _registers:
+      - TISEL
+      - TIM1_TISEL
+  _add:
+    TISEL:
+      displayName: TISEL
+      description: TIM1 timer input selection register
+      addressOffset: 0x68
+      size: 32
+      access: read-write
+      resetValue: 0x00000000
+      fields:
+        TI1SEL:
+          description: selects TI1[0] to TI1[15] input
+          bitOffset: 0
+          bitWidth: 4
+          access: read-write
+        TI2SEL:
+          description: selects TI2[0] to TI2[15] input
+          bitOffset: 8
+          bitWidth: 4
+          access: read-write
+        TI3SEL:
+          description: selects TI3[0] to TI3[15] input
+          bitOffset: 16
+          bitWidth: 4
+          access: read-write
+        TI4SEL:
+          description: selects TI4[0] to TI4[15] input
+          bitOffset: 24
+          bitWidth: 4
+          access: read-write
+  _modify:
+    RCR:
+      size: 16
   "?~OR1":
     _modify:
       "OCREF_CLR,IOCREF_CLR":
@@ -12,6 +48,17 @@ TIM1:
         description: Ocref_clr source selection
         bitWidth: 2
         access: read-write
+  BDTR:
+    _modify:
+      "?~BK2ID":
+        name: BK2BID
+  AF1:
+    _modify:
+      ETRSEL:
+        bitWidth: 4
+  AF2:
+    _delete:
+      - BK2DFBK0E
 
 "?~TIM2":
   "?~OR1":
@@ -31,7 +78,25 @@ TIM3:
         bitWidth: 2
         access: read-write
 
+"?~TIM6":
+  _modify:
+    EGR:
+      size: 16
+
+TIM14:
+  CCMR?_Output:
+    _delete:
+      - OC1CE
+  TISEL:
+    _modify:
+      "?~TISEL":
+        name: TI1SEL
+
 "?~TIM15":
+  EGR:
+    _modify:
+      COMG:
+        access: write-only
   "?~AF1":
     _delete:
       - BKCMP3E
