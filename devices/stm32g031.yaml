@@ -6,6 +6,8 @@ _modify:
 _clear_fields: "*"
 
 _copy:
+  TIM17:
+    from: TIM16
   TIM3:
     from: TIM2
     baseAddress: 0x40000400
@@ -190,15 +192,16 @@ TIM14:
     - fields/tim/v2/tim13.yaml
     - collect/tim/ccr.yaml
 
-TIM16:
+TIM1[67]:
   _include:
     - patches/tim/v2/tim16.yaml
+    - patches/tim/g0_tim16_17.yaml
     - fields/tim/v2/tim16.yaml
     - collect/tim/ccr.yaml
-  CCMR1_Output:
-    _modify:
-      OC1M_2:
-        name: OC1M_3
+
+TIM17:
+  _include:
+    - collect/tim/g0_tim17.yaml
 
 USART1:
   _include:
