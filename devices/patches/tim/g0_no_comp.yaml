@@ -1,0 +1,25 @@
+# Comparator-less STM32G0 devices (STM32G0x0, STM32G031, and STM32G041) have
+# no COMP peripheral; TIMx_OR1 registers do not exist and comparator break
+# inputs in TIMx_AF1/AF2 are reserved.
+
+"?~TIM1,TIM2,TIM3,TIM15,TIM16":
+  _delete:
+    _registers:
+      - OR1
+      - TIM*_OR1
+  "?~AF1":
+    _delete:
+      - BKCMP1E
+      - BKCMP2E
+      - BKCMP3E
+      - BKCMP1P
+      - BKCMP2P
+      - BKCMP3P
+  "?~AF2":
+    _delete:
+      - BK2CMP1E
+      - BK2CMP2E
+      - BK2CMP3E
+      - BK2CMP1P
+      - BK2CMP2P
+      - BK2CMP3P

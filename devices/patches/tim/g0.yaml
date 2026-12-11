@@ -1,0 +1,38 @@
+# Common structural timer fixes across all STM32G0 devices (RM0444 / RM0454).
+
+_modify:
+  TIM*:
+    groupName: TIM
+
+TIM1:
+  "?~OR1":
+    _modify:
+      "OCREF_CLR,IOCREF_CLR":
+        name: OCREF_CLR
+        description: Ocref_clr source selection
+        bitWidth: 2
+        access: read-write
+
+"?~TIM2":
+  "?~OR1":
+    _modify:
+      "OCREF_CLR,IOCREF_CLR":
+        name: OCREF_CLR
+        description: Ocref_clr source selection
+        bitWidth: 2
+        access: read-write
+
+TIM3:
+  "?~OR1":
+    _modify:
+      "OCREF_CLR,IOCREF_CLR":
+        name: OCREF_CLR
+        description: Ocref_clr source selection
+        bitWidth: 2
+        access: read-write
+
+"?~TIM15":
+  "?~AF1":
+    _delete:
+      - BKCMP3E
+      - BKCMP3P

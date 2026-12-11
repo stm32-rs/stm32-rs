@@ -1,0 +1,28 @@
+# STM32G0B1 and STM32G0C1 implement COMP3 break inputs on TIM1, TIM15, TIM16,
+# and TIM17 (RM0444 Rev 6 Sections 21.4.27-28, 24.4.20, and 25.4.20).
+
+"TIM1,TIM15,TIM16":
+  AF1:
+    _add:
+      BKCMP3E:
+        description: BRK COMP3 enable
+        bitOffset: 3
+        bitWidth: 1
+        access: read-write
+      BKCMP3P:
+        description: BRK COMP3 input polarity
+        bitOffset: 12
+        bitWidth: 1
+        access: read-write
+  "?~AF2":
+    _add:
+      BK2CMP3E:
+        description: BRK2 COMP3 enable
+        bitOffset: 3
+        bitWidth: 1
+        access: read-write
+      BK2CMP3P:
+        description: BRK2 COMP3 input polarity
+        bitOffset: 12
+        bitWidth: 1
+        access: read-write
