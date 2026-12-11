@@ -75,7 +75,8 @@ FLASH:
 GPIO[AB]:
   _include:
     - patches/gpio/g0.yaml
-    - fields/gpio/gpio_g0_l0.yaml
+    - fields/gpio/v3/common.yaml
+    - fields/gpio/v3/af0-15.yaml
     - collect/gpio/v2r.yaml
 
 GPIO[A]:
