@@ -49,6 +49,7 @@ Family-specific:
   * RCC: Fix CCIPR2.USBSEL enum values and normalize GPIOx/DMA1 enable and reset field names
   * RCC: Fix MCOPRE/MCOSEL/PLLN widths and access, per-device peripheral clock/reset/mux fields, status flag access, reset values, and MCO enums for STM32G0
   * LPTIM: Separate LPTIM2 from LPTIM1, remove reserved Encoder-mode and IN2SEL fields, add CFGR2 mux enums, and add missing LPTIM1/2 interrupts on STM32G031/G041
+  * TIM: Align shared TIM6, TIM7, TIM16, and TIM17 NVIC interrupt names on STM32G051/G061/G0B0/G0B1/G0C1
 
 * G4:
   * Update archive to v3.0

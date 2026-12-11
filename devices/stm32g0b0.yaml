@@ -159,6 +159,11 @@ TIM3:
     - collect/tim/ccr.yaml
 
 TIM6:
+  _modify:
+    _interrupts:
+      TIM6_DAC:
+        name: TIM6
+        description: TIM6 global interrupt
   _include:
     - patches/tim/v2/tim6.yaml
     - fields/tim/v2/tim6.yaml
