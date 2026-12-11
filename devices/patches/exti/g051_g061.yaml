@@ -1,0 +1,79 @@
+# Add missing COMP1 (line 17) and COMP2 (line 18) configurable EXTI bits
+# on STM32G051 and STM32G061 (RM0444 Rev 6 Table 65 & Section 13.5).
+
+RTSR1:
+  _add:
+    RT17:
+      description: Rising trigger event configuration bit of configurable line 17
+      bitOffset: 17
+      bitWidth: 1
+    RT18:
+      description: Rising trigger event configuration bit of configurable line 18
+      bitOffset: 18
+      bitWidth: 1
+
+FTSR1:
+  _add:
+    FT17:
+      description: Falling trigger event configuration bit of configurable line 17
+      bitOffset: 17
+      bitWidth: 1
+    FT18:
+      description: Falling trigger event configuration bit of configurable line 18
+      bitOffset: 18
+      bitWidth: 1
+
+SWIER1:
+  _add:
+    SWI17:
+      description: Software rising edge event trigger on line 17
+      bitOffset: 17
+      bitWidth: 1
+    SWI18:
+      description: Software rising edge event trigger on line 18
+      bitOffset: 18
+      bitWidth: 1
+
+RPR1:
+  _add:
+    RPIF17:
+      description: Rising edge event pending for configurable line 17
+      bitOffset: 17
+      bitWidth: 1
+    RPIF18:
+      description: Rising edge event pending for configurable line 18
+      bitOffset: 18
+      bitWidth: 1
+
+FPR1:
+  _add:
+    FPIF17:
+      description: Falling edge event pending for configurable line 17
+      bitOffset: 17
+      bitWidth: 1
+    FPIF18:
+      description: Falling edge event pending for configurable line 18
+      bitOffset: 18
+      bitWidth: 1
+
+IMR1:
+  _add:
+    IM17:
+      description: CPU wakeup with interrupt mask on event input 17
+      bitOffset: 17
+      bitWidth: 1
+    IM18:
+      description: CPU wakeup with interrupt mask on event input 18
+      bitOffset: 18
+      bitWidth: 1
+
+EMR1:
+  _add:
+    EM17:
+      description: CPU wakeup with event mask on event input 17
+      bitOffset: 17
+      bitWidth: 1
+    EM18:
+      description: CPU wakeup with event mask on event input 18
+      bitOffset: 18
+      bitWidth: 1

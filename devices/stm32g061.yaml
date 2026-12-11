@@ -65,6 +65,8 @@ EXTI:
   _include:
     - patches/exti/exti_rename.yaml
     - patches/exti/g0_rt_ft_swi.yaml
+    - patches/exti/g0x1_non_b.yaml
+    - patches/exti/g051_g061.yaml
     - fields/exti/exti_g0.yaml
   _delete:
     _interrupts:

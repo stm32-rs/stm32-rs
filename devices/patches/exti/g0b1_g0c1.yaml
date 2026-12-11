@@ -1,0 +1,65 @@
+# Fix line-34/36 EXTI registers, reset value, and EMR1 bits on STM32G0B1/G0C1
+# (RM0444 Rev 6 Section 13.5.6-13.5.15).
+
+_modify:
+  IMR2:
+    resetValue: 0x0000001B
+
+RTSR2:
+  _modify:
+    RT2:
+      name: RT34
+      description: Rising trigger event configuration bit of configurable line 34
+
+FTSR2:
+  _modify:
+    FT2:
+      name: FT34
+      description: Falling trigger event configuration bit of configurable line 34
+
+SWIER2:
+  _modify:
+    SWI2:
+      name: SWI34
+      description: Software rising edge event trigger on line 34
+
+RPR2:
+  _modify:
+    RPIF2:
+      name: RPIF34
+      description: Rising edge event pending for configurable line 34
+
+FPR2:
+  _modify:
+    FPIF2:
+      name: FPIF34
+      description: Falling edge event pending for configurable line 34
+
+EMR1:
+  _add:
+    EM20:
+      description: CPU wakeup with event mask on event input 20
+      bitOffset: 20
+      bitWidth: 1
+    EM22:
+      description: CPU wakeup with event mask on event input 22
+      bitOffset: 22
+      bitWidth: 1
+    EM24:
+      description: CPU wakeup with event mask on event input 24
+      bitOffset: 24
+      bitWidth: 1
+
+IMR2:
+  _add:
+    IM36:
+      description: CPU wakeup with interrupt mask on event input 36
+      bitOffset: 4
+      bitWidth: 1
+
+EMR2:
+  _add:
+    EM36:
+      description: CPU wakeup with event mask on event input 36
+      bitOffset: 4
+      bitWidth: 1

@@ -1,0 +1,13 @@
+# Fix EXTI_IMR2 reset value and remove undocumented IP identification registers
+# on STM32G071 and STM32G081 (RM0444 Rev 6 Section 13.5.14 & Table 68).
+
+_delete:
+  _registers:
+    - HWCFGR*
+    - VERR
+    - IPIDR
+    - SIDR
+
+_modify:
+  IMR2:
+    resetValue: 0x00000003
