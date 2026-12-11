@@ -240,6 +240,7 @@ USART1:
 USB:
   _strip: USB_
   _include:
+    - patches/usb/g0x1.yaml
     - fields/usb/v3.yaml
     - collect/usb/chepr.yaml
 

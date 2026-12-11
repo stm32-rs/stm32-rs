@@ -194,13 +194,13 @@ USART1:
 
 USB:
   _strip: USB_
-  CNTR:
-    _modify:
-      L1RES:
-        name: L1RESUME
-      L2RES:
-        name: L2RESUME
+  _add:
+    _interrupts:
+      USB:
+        description: USB global interrupt
+        value: 8
   _include:
+    - patches/usb/v3_desc.yaml
     - fields/usb/v3.yaml
     - collect/usb/chepr.yaml
 
