@@ -99,11 +99,6 @@ IWDG:
 HDMI_CEC:
   _strip: CEC_
 
-LPTIM1:
-  _strip: LPTIM_
-  _include:
-    - fields/lptim/v1b.yaml
-
 LPUART1:
   _strip: LPUART_
   _include:
@@ -239,4 +234,7 @@ WWDG:
 _include:
   - patches/nvic/2_prio_bits.yaml
   - patches/dma/g0_dma1_7ch_only.yaml
+  - patches/lptim/g0.yaml
   - patches/tim/group.yaml
+  - fields/lptim/g0.yaml
+  - collect/lptim/g0.yaml

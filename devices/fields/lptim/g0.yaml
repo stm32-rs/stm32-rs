@@ -1,0 +1,14 @@
+LPTIM[12]:
+  _include:
+    - v1b.yaml
+  CFGR2:
+    IN1SEL:
+      Mux0: [0, lptim_in1_mux0]
+      Mux1: [1, lptim_in1_mux1]
+      Mux2: [2, lptim_in1_mux2]
+      Mux3: [3, lptim_in1_mux3]
+    "?~IN2SEL":
+      Mux0: [0, lptim_in2_mux0]
+      Mux1: [1, lptim_in2_mux1]
+      Mux2: [2, lptim_in2_mux2]
+      Mux3: [3, lptim_in2_mux3]
