@@ -207,15 +207,11 @@ TIM15:
     - fields/tim/v2/tim15.yaml
     - collect/tim/ccr.yaml
 
-TIM16:
+TIM1[67]:
   _include:
     - patches/tim/v2/tim16.yaml
     - fields/tim/v2/tim16.yaml
     - collect/tim/ccr.yaml
-  CCMR1_Output:
-    _modify:
-      OC1M_2:
-        name: OC1M_3
 
 UCPD1:
   _include:
@@ -245,3 +241,4 @@ _include:
   - patches/tim/g0.yaml
   - fields/lptim/g0.yaml
   - collect/lptim/g0.yaml
+  - collect/tim/g0.yaml

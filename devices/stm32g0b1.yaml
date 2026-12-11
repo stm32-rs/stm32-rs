@@ -221,17 +221,18 @@ TIM15:
     - fields/tim/v2/tim15.yaml
     - collect/tim/ccr.yaml
 
+TIM1[67]:
+  _include:
+    - patches/tim/v2/tim16.yaml
+    - fields/tim/v2/tim16.yaml
+    - collect/tim/ccr.yaml
+
 TIM16:
   _modify:
     _interrupts:
       TIM16:
         name: TIM16_FDCAN_IT0
         description: TIM16 and FDCAN_IT0 global interrupt
-  _include:
-    - patches/tim/v2/tim16.yaml
-    - patches/tim/v2/oc1m.yaml
-    - fields/tim/v2/tim16.yaml
-    - collect/tim/ccr.yaml
 
 TIM17:
   _modify:
@@ -277,3 +278,4 @@ _include:
   - patches/tim/g0_tisel_ti3.yaml
   - fields/lptim/g0.yaml
   - collect/lptim/g0.yaml
+  - collect/tim/g0.yaml
