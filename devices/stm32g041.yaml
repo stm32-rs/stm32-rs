@@ -102,8 +102,18 @@ IWDG:
     - fields/iwdg/iwdg_with_WINR.yaml
 
 LPTIM1:
-  _include:
-    - fields/lptim/v1b.yaml
+  _add:
+    _interrupts:
+      LPTIM1:
+        description: LPTIM1 global interrupt
+        value: 17
+
+LPTIM2:
+  _add:
+    _interrupts:
+      LPTIM2:
+        description: LPTIM2 global interrupt
+        value: 18
 
 LPUART:
   _include:
@@ -211,4 +221,7 @@ WWDG:
 _include:
   - patches/nvic/2_prio_bits.yaml
   - patches/dma/g0_dma1_5ch_only.yaml
+  - patches/lptim/g0.yaml
   - patches/tim/group.yaml
+  - fields/lptim/g0.yaml
+  - collect/lptim/g0.yaml

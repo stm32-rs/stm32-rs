@@ -1,0 +1,29 @@
+# LPTIM2 on STM32G0x1 does not implement Encoder mode and has no Input 2
+# (RM0444 Rev 6 Section 26.3 Table 135 & Section 26.7).
+
+_copy:
+  LPTIM2:
+    from: LPTIM1
+
+LPTIM[12]:
+  _strip: LPTIM_
+
+LPTIM2:
+  ISR:
+    _delete:
+      - UP
+      - DOWN
+  ICR:
+    _delete:
+      - UPCF
+      - DOWNCF
+  IER:
+    _delete:
+      - UPIE
+      - DOWNIE
+  CFGR:
+    _delete:
+      - ENC
+  CFGR2:
+    _delete:
+      - IN2SEL

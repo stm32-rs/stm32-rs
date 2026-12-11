@@ -1,10 +1,10 @@
 # Low Power Timers used on at least L0, H7
 
 ISR:
-  DOWN:
+  "?~DOWN":
     _read:
       Set: [1, Counter direction change up to down]
-  UP:
+  "?~UP":
     _read:
       Set: [1, Counter direction change down to up]
   ARROK:
@@ -23,10 +23,10 @@ ISR:
     _read:
       Set: [1, Compare match]
 ICR:
-  DOWNCF:
+  "?~DOWNCF":
     _write:
       Clear: [1, Direction change to down Clear Flag]
-  UPCF:
+  "?~UPCF":
     _write:
       Clear: [1, Direction change to up Clear Flag]
   ARROKCF:
@@ -45,10 +45,10 @@ ICR:
     _write:
       Clear: [1, Compare match Clear Flag]
 IER:
-  DOWNIE:
+  "?~DOWNIE":
     Disabled: [0, DOWN interrupt disabled]
     Enabled: [1, DOWN interrupt enabled]
-  UPIE:
+  "?~UPIE":
     Disabled: [0, UP interrupt disabled]
     Enabled: [1, UP interrupt enabled]
   ARROKIE:
@@ -67,7 +67,7 @@ IER:
     Disabled: [0, CMPM interrupt disabled]
     Enabled: [1, CMPM interrupt enabled]
 CFGR:
-  ENC:
+  "?~ENC":
     Disabled: [0, Encoder mode disabled]
     Enabled: [1, Encoder mode enabled]
   COUNTMODE:
