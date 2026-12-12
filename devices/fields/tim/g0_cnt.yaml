@@ -1,0 +1,13 @@
+# UIFREMAP/UIFCPY enums and counter write-constraint ranges for STM32G0 timers.
+
+"?~TIM1,TIM2,TIM3,TIM6,TIM14,TIM15,TIM16":
+  _include:
+    - tim_uifremap.yaml
+
+"?~TIM2":
+  CNT:
+    CNT: [0, 0xFFFFFFFF]
+
+"?~TIM6":
+  CNT16:
+    CNT: [0, 0xFFFF]

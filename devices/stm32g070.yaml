@@ -167,7 +167,6 @@ TIM3:
   _include:
     - patches/tim/v2/tim3.yaml
     - patches/tim/ts.yaml
-    - patches/tim/tim_ch_16bit_l.yaml
     - fields/tim/v2/tim3.yaml
     - collect/tim/ccr.yaml
 
@@ -242,3 +241,5 @@ _include:
   - patches/dma/g0_dma1_7ch_only.yaml
   - patches/tim/g0.yaml
   - patches/tim/g0_no_comp.yaml
+  - patches/tim/g0_cnt.yaml
+  - fields/tim/g0_cnt.yaml

@@ -164,30 +164,19 @@ TIM1:
 
 TIM2:
   _include:
-    - patches/tim/v2/cnt_alternate.yaml
     - patches/tim/v2/tim2.yaml
     - patches/tim/sms.yaml
     - patches/tim/ts.yaml
     - patches/tim/v2/oc1m1.yaml
+    - patches/tim/tim2_cnt_32bit.yaml
     - fields/tim/v2/tim2.yaml
     - collect/tim/ccr.yaml
 
 TIM3:
-  ARR:
-    _modify:
-      ARR:
-        bitWidth: 16
-  CNT:
-    _modify:
-      CNT:
-        description: Counter value
-        bitWidth: 16
   _include:
-    - patches/tim/v2/cnt_alternate.yaml
     - patches/tim/v2/tim3.yaml
     - patches/tim/sms.yaml
     - patches/tim/ts.yaml
-    - patches/tim/tim_ccrx_16bit.yaml
     - patches/tim/v2/oc1m1.yaml
     - fields/tim/v2/tim3.yaml
     - collect/tim/ccr.yaml
@@ -274,5 +263,7 @@ _include:
   - patches/lptim/g0.yaml
   - patches/tim/g0.yaml
   - patches/tim/g0_comp3.yaml
+  - patches/tim/g0_cnt.yaml
   - fields/lptim/g0.yaml
+  - fields/tim/g0_cnt.yaml
   - collect/lptim/g0.yaml

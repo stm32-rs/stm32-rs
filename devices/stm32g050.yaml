@@ -154,20 +154,6 @@ TIM3:
     - patches/tim/v2/oc1m1.yaml
     - fields/tim/v2/tim3.yaml
     - collect/tim/ccr.yaml
-  CNT:
-    _modify:
-      CNT_L:
-        name: CNT
-        description: Counter value
-    _delete: "CNT_H,CNTH"
-  ARR:
-    _modify:
-      ARR:
-        bitWidth: 16
-  CCR?:
-    _modify:
-      CCR?:
-        bitWidth: 16
 
 TIM6:
   _include:
@@ -214,3 +200,5 @@ _include:
   - patches/dma/g0_dma1_7ch_only.yaml
   - patches/tim/g0.yaml
   - patches/tim/g0_no_comp.yaml
+  - patches/tim/g0_cnt.yaml
+  - fields/tim/g0_cnt.yaml
