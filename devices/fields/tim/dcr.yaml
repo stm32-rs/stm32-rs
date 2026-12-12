@@ -1,0 +1,5 @@
+# TIM1..5/8 (v1/v2, DCR at 0x48): 18 register slots (0x00..0x44), supporting
+# up to 18 transfers (DBL = transfers - 1, so 0b10001 = 17 is 18 transfers).
+DCR:
+  DBL: [0, 17]
+  DBA: [0, 31]

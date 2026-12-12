@@ -1,0 +1,7 @@
+# TIM1..5/8 (v3, DCR at 0x3DC): 26 register slots (0x000..0x064), supporting
+# up to 26 transfers (DBL = transfers - 1 = 25 / 0b11001; RM0456 and RM0481
+# print "11010: 26 transfers" by converting 26 to binary, while DMAR specifies
+# DMA index = 0..=DBL).
+DCR:
+  DBL: [0, 25]
+  DBA: [0, 31]
