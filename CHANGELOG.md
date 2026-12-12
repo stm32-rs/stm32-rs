@@ -14,6 +14,7 @@
 * Add GPIO for WB0/N6/MP1
 * Read/write F0/F1/F2/F4/L0/L1/C0/F3/F7/G0/H7/L4/L5/U0/WB/WL TIM 16-bit registers by word 
 * Fix USB DRD FS CHEPnR.SETUP access, THREE_ERR_TX/RX and ISTR.DDISC W0C flags, and expand field enums for C0/G0/H5/U0
+* Fix mmaps comparison for contributors
 
 Family-specific:
 

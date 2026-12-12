@@ -12,37 +12,75 @@ jobs:
       pull-requests: write # add PR comment
     runs-on: ubuntu-latest
     steps:
+      - name: Resolve PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          if ! [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Invalid or missing head_sha in workflow_run event."
+            exit 1
+          fi
+
+          if [ -z "$PR" ] && [ -n "$HEAD_OWNER" ] && [ -n "$HEAD_BRANCH" ]; then
+            # GitHub leaves workflow_run.pull_requests empty for fork PRs.
+            PR=$(gh api --method GET "repos/${REPO}/pulls" \
+              -f state=open \
+              -f base=master \
+              -f "head=${HEAD_OWNER}:${HEAD_BRANCH}" \
+              --jq '.[0].number // empty')
+          fi
+
+          if ! [[ "$PR" =~ ^[0-9]+$ ]]; then
+            echo "::warning::No open PR found for commit ${COMMIT}; skipping memory map comparison."
+            exit 0
+          fi
+
+          {
+            echo "number=${PR}"
+            echo "commit=${COMMIT}"
+            echo "branch=pr-${PR}-${COMMIT}"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Checkout mmaps
+        if: steps.pr.outputs.number != ''
         uses: actions/checkout@v4
         with:
           repository: stm32-rs/stm32-rs-mmaps
           ssh-key: ${{ secrets.MMAPS_KEY }}
 
       - name: Download new mmaps
+        if: steps.pr.outputs.number != ''
         uses: dawidd6/action-download-artifact@v8
         with:
           name: mmaps
           run_id: ${{ github.event.workflow_run.id }}
 
       - name: Commit new mmaps
+        if: steps.pr.outputs.number != ''
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+          COMMIT: ${{ steps.pr.outputs.commit }}
+          BRANCH: ${{ steps.pr.outputs.branch }}
         run: |
-          PR=${{ github.event.workflow_run.pull_requests[0].number }}
-          COMMIT=${{ github.event.workflow_run.pull_requests[0].head.sha }}
-          BRANCH=pr-$PR-$COMMIT
-          echo "BRANCH=$BRANCH" >> $GITHUB_ENV
-
-          git checkout -b $BRANCH
+          git checkout -b "$BRANCH"
           git add .
           git config user.name "stm32-rs builder"
           git config user.email "action@github.com"
           git commit --allow-empty -m "stm32-rs PR #$PR $COMMIT"
-          git push -f origin $BRANCH
+          git push -f origin "$BRANCH"
 
       - name: Comment
+        if: steps.pr.outputs.number != ''
         uses: mshick/add-pr-comment@v2
         with:
           message: |
-            [Memory map comparison](https://github.com/stm32-rs/stm32-rs-mmaps/compare/${{ env.BRANCH }})
+            [Memory map comparison](https://github.com/stm32-rs/stm32-rs-mmaps/compare/${{ steps.pr.outputs.branch }})
           repo-token: ${{ secrets.GITHUB_TOKEN }}
           repo-token-user-login: "github-actions[bot]"
-          issue: ${{ github.event.workflow_run.pull_requests[0].number }}
+          issue: ${{ steps.pr.outputs.number }}
