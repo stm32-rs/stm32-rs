@@ -61,6 +61,9 @@ TIM1:
       - BK2DFBK0E
 
 "?~TIM2":
+  _modify:
+    ARR:
+      resetValue: 0xFFFFFFFF
   "?~OR1":
     _modify:
       "OCREF_CLR,IOCREF_CLR":
