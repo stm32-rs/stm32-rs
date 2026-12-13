@@ -129,10 +129,7 @@ RTC:
     - collect/rtc/alarm.yaml
 
 SPI1:
-  _strip: SPI_
   _include:
-    - patches/16bit.yaml
-    - patches/spi/dr8.yaml
     - fields/spi/spi_v2.yaml
 
 SPI2:
@@ -141,6 +138,8 @@ SPI2:
       SPI2_SPI3:
         name: SPI2
         description: SPI2 global interrupt
+  _include:
+    - fields/spi/spi_v2_no_i2s.yaml
 
 SYSCFG:
   _include: fields/syscfg/syscfg_g0_usart2.yaml
@@ -249,6 +248,9 @@ _include:
   - patches/nvic/2_prio_bits.yaml
   - patches/dma/g0_dma1_7ch_only.yaml
   - patches/lptim/g0.yaml
+  - patches/spi/g0.yaml
+  - patches/spi/g0_spi2_no_i2s.yaml
   - patches/tim/g0.yaml
   - fields/lptim/g0.yaml
   - collect/lptim/g0.yaml
+  - collect/spi/g0_spi2.yaml
