@@ -9,6 +9,7 @@
 * Fix bug in GPIO AFSEL collect
 * Fix groupNames
 * Add missing DMA1/DMA2 channel 7 and 8 interrupts to G4A1
+* Remove nonexistent CR2.CLKEN from L0/L4 LPUART1
 * Fix EXTSEL enum values for C0/G0/WL
 * Add `V` to device name of `STM32H743/53` v-series
 * Add GPIO for WB0/N6/MP1
