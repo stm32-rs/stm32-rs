@@ -4,6 +4,8 @@ _clear_fields: "*"
 
 _modify:
   name: STM32G070
+  SPI*:
+    groupName: SPI
 
   # Remove TIM3 and rename TIM2 to TIM3. Because TIM3 was derive from TIM2
   TIM2:
@@ -16,6 +18,8 @@ _modify:
 _copy:
   TIM17:
     from: TIM16
+  SPI2:
+    from: SPI1
 
 _delete:
   - TIM3
@@ -135,12 +139,13 @@ RTC:
 
 SPI1:
   _include:
-    - patches/spi/dr8.yaml
-    - patches/spi/g0_rename_registers.yaml
+    - patches/spi/g0.yaml
     - fields/spi/spi_v2.yaml
-  _modify:
-    "CR1,CR2,SR,DR,CRCPR,RXCRCR,TXCRCR,I2SCFGR,I2SPR":
-      size: 16
+
+SPI2:
+  _include:
+    - patches/spi/g0_no_i2s.yaml
+    - collect/spi/g0_no_i2s.yaml
 
 SYSCFG:
   _include: fields/syscfg/syscfg_g0_usart4.yaml

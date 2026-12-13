@@ -1,0 +1,39 @@
+# SPI-only instances (SPI2 on G030..G081, SPI3 on G0B0/G0B1/G0C1) do not
+# implement I2S mode (RM0444 Rev 6 Table 205, RM0454 Rev 5 Table 129).
+
+_strip: SPI_
+_delete:
+  _registers:
+    - I2SCFGR
+    - SPI_I2SCFGR
+    - I2SPR
+    - SPI_I2SPR
+    - HWCFGR
+    - VERR
+    - IPIDR
+    - SIDR
+_include:
+  - ../16bit.yaml
+  - cr2_rst_val.yaml
+  - dr8.yaml
+CR1:
+  _modify:
+    "?~DFF":
+      name: CRCL
+      description: CRC length
+SR:
+  _modify:
+    "?~TIFRFE":
+      name: FRE
+      description: Frame format error
+  _delete:
+    - UDR
+    - CHSIDE
+RXCRCR:
+  _modify:
+    "?~RxCRC":
+      name: RXCRC
+TXCRCR:
+  _modify:
+    "?~TxCRC":
+      name: TXCRC
