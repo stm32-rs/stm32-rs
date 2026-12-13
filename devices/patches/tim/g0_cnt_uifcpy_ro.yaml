@@ -1,0 +1,8 @@
+# Make CNT.UIFCPY read-only while keeping CNT read-write.
+
+CNT:
+  _modify:
+    CNT:
+      access: read-write
+    UIFCPY:
+      access: read-only
