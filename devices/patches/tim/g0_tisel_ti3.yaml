@@ -1,0 +1,25 @@
+# Add TI3SEL[19:16] to TIM2/TIM3/TIM4 TISEL where implemented:
+# - STM32G0B1 and STM32G0C1 on TIM2/TIM3/TIM4 (RM0444 Rev 6 Section 22.4.28-30)
+# - STM32G0x0 on TIM3/TIM4 (RM0454 Rev 5 Section 16.4.24-25)
+
+"?~TIM2":
+  TISEL:
+    _delete:
+      - TI3SEL
+    _add:
+      TI3SEL:
+        description: TI3[0] to TI3[15] input selection
+        bitOffset: 16
+        bitWidth: 4
+        access: read-write
+
+TIM3:
+  TISEL:
+    _delete:
+      - TI3SEL
+    _add:
+      TI3SEL:
+        description: TI3[0] to TI3[15] input selection
+        bitOffset: 16
+        bitWidth: 4
+        access: read-write
