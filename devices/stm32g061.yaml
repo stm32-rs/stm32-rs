@@ -182,7 +182,6 @@ TIM1:
 
 TIM2:
   _include:
-    - patches/tim/v2/cnt_alternate.yaml
     - patches/tim/v2/tim2.yaml
     - patches/tim/sms.yaml
     - patches/tim/ts.yaml
@@ -263,5 +262,7 @@ _include:
   - patches/dma/g0_dma1_7ch_only.yaml
   - patches/lptim/g0.yaml
   - patches/tim/g0.yaml
+  - patches/tim/g0_cnt.yaml
   - fields/lptim/g0.yaml
+  - fields/tim/g0_cnt.yaml
   - collect/lptim/g0.yaml

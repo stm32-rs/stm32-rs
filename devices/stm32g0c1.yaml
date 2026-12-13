@@ -10,6 +10,9 @@ _copy:
     from: TIM2
     baseAddress: 0x40000400
 
+_derive:
+  TIM4: TIM3
+
 ADC:
   _strip: ADC_
   _include:
@@ -173,7 +176,6 @@ TIM1:
 
 TIM2:
   _include:
-    - patches/tim/v2/cnt_alternate.yaml
     - patches/tim/v2/tim2.yaml
     - patches/tim/sms.yaml
     - patches/tim/ts.yaml
@@ -185,11 +187,6 @@ TIM3:
   ARR:
     _modify:
       ARR:
-        bitWidth: 16
-  CNT:
-    _modify:
-      CNT:
-        description: Counter value
         bitWidth: 16
   _include:
     - patches/tim/v2/cnt_alternate.yaml
@@ -289,5 +286,7 @@ _include:
   - patches/tim/g0.yaml
   - patches/tim/g0_comp3.yaml
   - patches/tim/g0_tisel_ti3.yaml
+  - patches/tim/g0_cnt.yaml
   - fields/lptim/g0.yaml
+  - fields/tim/g0_cnt.yaml
   - collect/lptim/g0.yaml
