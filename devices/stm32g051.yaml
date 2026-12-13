@@ -135,6 +135,13 @@ SPI1:
     - patches/spi/dr8.yaml
     - fields/spi/spi_v2.yaml
 
+SPI2:
+  _modify:
+    _interrupts:
+      SPI2_SPI3:
+        name: SPI2
+        description: SPI2 global interrupt
+
 SYSCFG:
   _include: fields/syscfg/syscfg_g0_usart2.yaml
 

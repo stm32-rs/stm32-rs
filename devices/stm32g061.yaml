@@ -14,8 +14,11 @@ _copy:
     baseAddress: 0x40000400
   SPI1:
     from: ../svd/stm32g051.svd:SPI1
+
+_derive:
   SPI2:
-    from: ../svd/stm32g051.svd:SPI2
+    _from: SPI1
+    baseAddress: 0x40003800
 
 ADC:
   _strip: ADC_
@@ -145,6 +148,13 @@ SPI1:
     - patches/spi/dr8.yaml
     - fields/spi/spi_v2.yaml
 
+SPI2:
+  _add:
+    _interrupts:
+      SPI2:
+        description: SPI2 global interrupt
+        value: 26
+
 SYSCFG:
   _include: fields/syscfg/syscfg_g0_usart2.yaml
 
@@ -251,7 +261,6 @@ WWDG:
 _include:
   - patches/nvic/2_prio_bits.yaml
   - patches/dma/g0_dma1_7ch_only.yaml
-  # SPI* are missing upstream
   - patches/lptim/g0.yaml
   - patches/tim/g0.yaml
   - fields/lptim/g0.yaml
