@@ -1,0 +1,49 @@
+# SPI2 on non-512 KB STM32G0 devices (G030/031/041/050/051/061/070/071/081)
+# is SPI-only and does not implement I2S mode
+# (RM0444 Rev 6 Section 35.4 Table 205, RM0454 Rev 5 Section 27.4 Table 129).
+
+_copy:
+  SPI2:
+    from: SPI1
+
+_modify:
+  SPI2:
+    baseAddress: "0x40003800"
+
+SPI2:
+  _strip: SPI_
+  _delete:
+    _registers:
+      - I2SCFGR
+      - SPI_I2SCFGR
+      - I2SPR
+      - SPI_I2SPR
+      - HWCFGR
+      - VERR
+      - IPIDR
+      - SIDR
+  _include:
+    - ../16bit.yaml
+    - cr2_rst_val.yaml
+    - dr8.yaml
+  CR1:
+    _modify:
+      "?~DFF":
+        name: CRCL
+        description: CRC length
+  SR:
+    _modify:
+      "?~TIFRFE":
+        name: FRE
+        description: Frame format error
+    _delete:
+      - UDR
+      - CHSIDE
+  RXCRCR:
+    _modify:
+      "?~RxCRC":
+        name: RXCRC
+  TXCRCR:
+    _modify:
+      "?~TxCRC":
+        name: TXCRC
