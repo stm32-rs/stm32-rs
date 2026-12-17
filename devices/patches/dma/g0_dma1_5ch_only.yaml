@@ -1,5 +1,5 @@
-# the vendor SVD has 7ch DMA1 and DMA2
-# but the device only has a 5ch DMA1 and no DMA2
+# the vendor SVD has 7ch DMA1, DMA2, and 7ch DMAMUX (without CSR/CFR)
+# but the device only has a 5ch DMA1, no DMA2, and a 5ch DMAMUX
 
 _delete:
   - DMA2
@@ -10,6 +10,45 @@ DMA1:
       DMA1_Channel4_5_6_7_DMAMUX_DMA2_Channel1_2_3_4_5:
         name: DMA1_Channel4_5_DMAMUX
         description: interrupts for DMA1 channels 4-5 and DMAMUX
+
+DMAMUX:
+  _delete:
+    _registers:
+      - C5CR
+      - C6CR
+  _add:
+    CSR:
+      displayName: CSR
+      description: DMAMUX request line multiplexer interrupt channel status register
+      addressOffset: 0x80
+      size: 32
+      access: read-only
+      resetValue: 0
+      resetMask: 0xFFFFFFFF
+      fields:
+        SOF:
+          description: Synchronization Overrun Flag
+          bitOffset: 0
+          bitWidth: 5
+          access: read-only
+    CFR:
+      displayName: CFR
+      description: DMAMUX request line multiplexer interrupt clear flag register
+      addressOffset: 0x84
+      size: 32
+      access: write-only
+      resetValue: 0
+      resetMask: 0xFFFFFFFF
+      fields:
+        CSOF:
+          description: Synchronization Clear Overrun Flag
+          bitOffset: 0
+          bitWidth: 5
+          access: write-only
+  C*CR:
+    _modify:
+      DMAREQ_ID:
+        bitWidth: 7
 
 SYSCFG:
   ITLINE11:

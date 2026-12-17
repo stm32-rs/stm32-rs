@@ -1,5 +1,5 @@
 # the vendor SVD has 7ch DMA1 and DMA2
-# but the device only has a 7ch DMA1 and no DMA2
+# but the device only has a 7ch DMA1, no DMA2, and a 7ch DMAMUX
 
 _delete:
   - DMA2
@@ -10,6 +10,18 @@ DMA1:
       DMA1_Channel4_5_6_7_DMAMUX_DMA2_Channel1_2_3_4_5:
         name: DMA1_Channel4_5_6_7_DMAMUX
         description: interrupts for DMA1 channels 4-7 and DMAMUX
+
+DMAMUX:
+  _delete:
+    _registers:
+      - DMAMUX_HWCFGR*
+      - DMAMUX_VERR
+      - DMAMUX_IPIDR
+      - DMAMUX_SIDR
+  C*CR:
+    _modify:
+      DMAREQ_ID:
+        bitWidth: 7
 
 SYSCFG:
   ITLINE11:
