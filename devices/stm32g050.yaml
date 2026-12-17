@@ -44,10 +44,17 @@ DMAMUX:
       # in v1.5 this was moved to DMA1
       # but for this part they forgot to remove it from DMAMUX
       - DMA1_Channel4_5_6_7_DMAMUX_DMA2_Channel1_2_3_4_5
+    _registers:
+      - DMAMUX_C[789]CR
+      - DMAMUX_C1[01]CR
+  CSR:
+    _delete:
+      - "SOF[789]"
+      - "SOF1[01]"
   CFR:
-    _modify:
-      CSOF*:
-        access: write-only
+    _delete:
+      - "CSOF[789]"
+      - "CSOF1[01]"
   _include:
     - fields/dma/dmamux_v1.yaml
     - collect/dma/dmamux.yaml

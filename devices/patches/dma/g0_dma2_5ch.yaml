@@ -1,13 +1,100 @@
-# the vendor SVD has DMA2 derivedFrom DMA1
-# but it only has 5 channels, not 7 like DMA1
-# so copy it and remove the extra registers/fields
+# the vendor SVD has DMA2 derivedFrom DMA1 (7ch) and only 7ch DMAMUX
+# but the device has 7ch DMA1 + 5ch DMA2 and 12ch DMAMUX
 
 _copy:
   DMA2:
     from: DMA1
 
 DMA1:
-  _interrupts:
-    DMA1_Channel4_5_6_7_DMAMUX_DMA2_Channel1_2_3_4_5:
-      description: >
-        interrupts for DMA1 channels 4-7, DMAMUX, and DMA2 channels 1-5
+  _modify:
+    _interrupts:
+      DMA1_Channel4_5_6_7_DMAMUX_DMA2_Channel1_2_3_4_5:
+        description: >
+          interrupts for DMA1 channels 4-7, DMAMUX, and DMA2 channels 1-5
+
+DMAMUX:
+  _copy:
+    C7CR:
+      _from: DMAMUX_C0CR
+      addressOffset: 0x1C
+    C8CR:
+      _from: DMAMUX_C0CR
+      addressOffset: 0x20
+    C9CR:
+      _from: DMAMUX_C0CR
+      addressOffset: 0x24
+    C10CR:
+      _from: DMAMUX_C0CR
+      addressOffset: 0x28
+    C11CR:
+      _from: DMAMUX_C0CR
+      addressOffset: 0x2C
+  _modify:
+    C7CR:
+      displayName: C7CR
+    C8CR:
+      displayName: C8CR
+    C9CR:
+      displayName: C9CR
+    C10CR:
+      displayName: C10CR
+    C11CR:
+      displayName: C11CR
+  C*CR:
+    _modify:
+      DMAREQ_ID:
+        bitWidth: 7
+  CSR:
+    _add:
+      SOF7:
+        description: Synchronization overrun event flag
+        bitOffset: 7
+        bitWidth: 1
+        access: read-only
+      SOF8:
+        description: Synchronization overrun event flag
+        bitOffset: 8
+        bitWidth: 1
+        access: read-only
+      SOF9:
+        description: Synchronization overrun event flag
+        bitOffset: 9
+        bitWidth: 1
+        access: read-only
+      SOF10:
+        description: Synchronization overrun event flag
+        bitOffset: 10
+        bitWidth: 1
+        access: read-only
+      SOF11:
+        description: Synchronization overrun event flag
+        bitOffset: 11
+        bitWidth: 1
+        access: read-only
+  "CFR,CCFR":
+    _add:
+      CSOF7:
+        description: Clear synchronization overrun event flag
+        bitOffset: 7
+        bitWidth: 1
+        access: write-only
+      CSOF8:
+        description: Clear synchronization overrun event flag
+        bitOffset: 8
+        bitWidth: 1
+        access: write-only
+      CSOF9:
+        description: Clear synchronization overrun event flag
+        bitOffset: 9
+        bitWidth: 1
+        access: write-only
+      CSOF10:
+        description: Clear synchronization overrun event flag
+        bitOffset: 10
+        bitWidth: 1
+        access: write-only
+      CSOF11:
+        description: Clear synchronization overrun event flag
+        bitOffset: 11
+        bitWidth: 1
+        access: write-only

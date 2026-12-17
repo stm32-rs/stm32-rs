@@ -40,6 +40,7 @@ Family-specific:
   * F74, F75: Add fields to DBGMCU.CR (#1260) and SYSCFG (#1265)
 
 * G0:
+  * DMA/DMAMUX: Fix DMAMUX channel counts (5 on G030/031/041, 7 on G050, 12 on G0B0/B1/C1), fix DMAREQ_ID width to 7 bits across all G0 devices, remove undocumented DMAMUX HWCFGR1/2/VERR/IPIDR/SIDR on G070/071/081, and fix DMA1 shared IRQ 11 description on G0B0/B1/C1
   * GPIO: Expand AFSEL0..15 enum to AF0..AF15 (making AFSEL_W Safe and exposing AF8..AF10 for STM32G0B0/G0B1/G0C1), fix AFSEL collection, align MODE/OSPEED/PUPD/ID/OD names with RMs, and remove non-existent GPIOE on STM32G050/G051/G061
   * I2C: Rename shared IRQ 24 from I2C2 to I2C2_I2C3 on STM32G0B0
   * CRS: Add missing CRS peripheral to STM32G0B1 and STM32G0C1
