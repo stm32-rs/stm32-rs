@@ -74,7 +74,7 @@ Family-specific:
 
 * L4:
   * Fix L412 LPTIM2, LPUART1, SPI1/2 and RCC interrupts and correct RCC SMENR register reset values (#1244)
-  * Modified bit widths for DBGMCU_IDCODE DEV_ID and SYSCFG_EXTICR1-3 EXTIx in stm32l4x5/x6
+  * Modified bit widths for DBGMCU_IDCODE DEV_ID and SYSCFG_EXTICR1-3 EXTIx in stm32l4x5/x6 (#1329)
 
 * L4+:
   * Update archive to v1.6
