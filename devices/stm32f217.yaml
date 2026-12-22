@@ -212,7 +212,9 @@ SPI1:
     - patches/spi/dr8.yaml
     - fields/spi/spi_v1.yaml
 
-SYSCFG: {}
+SYSCFG:
+  _include:
+    - patches/syscfg/f2_common.yaml
 
 TIM1:
   _include:
