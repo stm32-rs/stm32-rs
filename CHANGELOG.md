@@ -33,6 +33,9 @@ Family-specific:
   * Modified stm32f100 TIM12_ARR reset value (#1264)
   * Modified reset values for multiple registers in stm32f100.svd (#1269)
 
+* F2:
+  * Modified READY bit offset in SYSCFG_CMPCR
+
 * F4:
   * Modified reset values for multiple registers in stm32f405/407/415/417/427/429/437/439 svd files (#1272)
 
