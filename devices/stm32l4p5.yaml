@@ -67,7 +67,8 @@ CRC:
 
 CRS:
   _include:
-    - fields/crs/crs.yaml
+    - patches/crs/l4p5_trim.yaml
+    - fields/crs/crs_trim7.yaml
 
 DAC:
   _include:
@@ -75,7 +76,9 @@ DAC:
     - fields/dac/l4+.yaml
     - collect/dac/v3.yaml
 
-DBGMCU: {}
+DBGMCU:
+  _include:
+    - patches/dbgmcu/l4_idcode.yaml
 
 DCMI:
   _include:
