@@ -34,7 +34,7 @@ Family-specific:
   * Modified reset values for multiple registers in stm32f100.svd (#1269)
 
 * F2:
-  * Modified READY bit offset in SYSCFG_CMPCR
+  * Modified READY bit offset in SYSCFG_CMPCR (#1328)
 
 * F4:
   * Modified reset values for multiple registers in stm32f405/407/415/417/427/429/437/439 svd files (#1272)
