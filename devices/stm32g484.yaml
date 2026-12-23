@@ -59,7 +59,9 @@ DAC1:
     - fields/dac/g4.yaml
     - collect/dac/v3.yaml
 
-DBGMCU: {}
+DBGMCU:
+  _include:
+    - patches/dbgmcu/g0_g4_idcode.yaml
 
 DMA1:
   IFCR:
