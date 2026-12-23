@@ -1,0 +1,50 @@
+# Counter widths and read-only UIFCPY access across STM32G0 timers
+# following the CNT + CNT16/CNT32 alternate-register layout
+# (RM0444 Rev 6 Sections 21-25 and RM0454 Rev 5 Sections 15-19).
+
+"?~TIM2":
+  _delete:
+    _registers:
+      - CNT_ALTERNATE5
+  CNT:
+    _delete:
+      - CNT_H
+      - CNT_L
+    _add:
+      CNT:
+        description: Counter value
+        bitOffset: 0
+        bitWidth: 31
+        access: read-write
+  _include:
+    - v2/add_uifcpy.yaml
+
+TIM3:
+  CNT:
+    _modify:
+      "?~CNT":
+        description: Counter value
+        bitWidth: 16
+        access: read-write
+      "?~CNT_L":
+        access: read-write
+    _delete:
+      - UIFCPY
+  _include:
+    - v2/add_uifcpy.yaml
+
+"?~TIM6":
+  CNT:
+    _modify:
+      CNT:
+        access: read-write
+      UIFCPY:
+        access: read-only
+
+TIM14:
+  CNT:
+    _modify:
+      CNT:
+        access: read-write
+      UIFCPY:
+        access: read-only

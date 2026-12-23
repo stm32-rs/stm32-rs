@@ -58,6 +58,7 @@ Family-specific:
   * TIM: Widen OR1.OCREF_CLR to 2 bits and align OR1 and AF1/AF2 comparator break fields across STM32G0 dies
   * TIM: Fix TIM1..15 TISEL/AF1/AF2 registers, TIM1 RCR/BK2BID/ETRSEL, TIM6.EGR size, TIM14.OC1CE, and TIM15.COMG access across STM32G0
   * SPI: Restore missing SPI2 registers on STM32G061 and rename IRQ 26 from SPI2_SPI3 to SPI2 on STM32G050/G051/G061
+  * TIM: Align TIM2/TIM3/TIM4 CNT and CNT16/CNT32 alternate-register widths, make CNT.UIFCPY read-only, add UIFREMAP/UIFCPY enums, and add TIM6/TIM7 CNT16 safe range
 
 * G4:
   * Update archive to v3.0
