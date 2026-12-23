@@ -76,7 +76,7 @@ Family-specific:
   * Update archive to v1.3
 
 * L0:
-  * Modified RTC_PRER PREDIV_S bit width in stm32l0x0/x1/x2/x3
+  * Modified RTC_PRER PREDIV_S bit width in stm32l0x0/x1/x2/x3 (#1332)
 
 * L4:
   * Fix L412 LPTIM2, LPUART1, SPI1/2 and RCC interrupts and correct RCC SMENR register reset values (#1244)
