@@ -4,6 +4,10 @@ _modify:
   TIM*:
     groupName: TIM
 
+_copy:
+  TIM17:
+    from: TIM16
+
 TIM1:
   _delete:
     _registers:
@@ -101,3 +105,31 @@ TIM14:
     _delete:
       - BKCMP3E
       - BKCMP3P
+
+TIM1[67]:
+  _modify:
+    AF1:
+      resetValue: 0x00000001
+  DIER:
+    _delete:
+      - COMDE
+    _add:
+      COMDE:
+        description: COM DMA request enable
+        bitOffset: 13
+        bitWidth: 1
+        access: read-write
+  CCMR?_Output:
+    _modify:
+      "?~OC1M1":
+        name: OC1M
+      "?~OC1M2":
+        name: OC1M_3
+      "?~OC1M_2":
+        name: OC1M_3
+  AF1:
+    _delete:
+      - BKDFBK1E
+  TISEL:
+    _delete:
+      - TI2SEL
