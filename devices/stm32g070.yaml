@@ -51,7 +51,9 @@ CRC:
     - patches/crc/add_dr8.yaml
     - fields/crc/v3_idr32.yaml
 
-DBG: {}
+DBG:
+  _include:
+    - patches/dbgmcu/g0_g4_idcode.yaml
 
 DMA1:
   _strip: DMA_
