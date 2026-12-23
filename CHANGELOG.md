@@ -80,7 +80,7 @@ Family-specific:
 
 * L4+:
   * Update archive to v1.6
-  * Modified DBGMCU_IDCODE DEV_ID bit width in stm32l4p5/r5/r9 and CRS_CR TRIM bit width in stm32l4p5
+  * Modified DBGMCU_IDCODE DEV_ID bit width in stm32l4p5/r5/r9 and CRS_CR TRIM bit width in stm32l4p5 (#1331)
 
 * U0:
   * Fix number of interrupt priority bits (NVIC_PRIO_BITS) for stm32u031/73/83
