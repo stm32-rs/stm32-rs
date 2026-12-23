@@ -1,0 +1,24 @@
+# SPI3 on 512 KB STM32G0 devices (G0B0/G0B1/G0C1) is SPI-only and does not
+# implement I2S mode, while SPI2 implements I2S2 and stays derivedFrom SPI1
+# (RM0444 Rev 6 Section 35.4 Table 205, RM0454 Rev 5 Section 27.4 Table 129).
+
+_copy:
+  SPI3:
+    from: SPI1
+
+SPI3:
+  _strip: SPI_
+  _delete:
+    _registers:
+      - I2SCFGR
+      - SPI_I2SCFGR
+      - I2SPR
+      - SPI_I2SPR
+  _include:
+    - ../16bit.yaml
+    - cr2_rst_val.yaml
+    - dr8.yaml
+  SR:
+    _delete:
+      - UDR
+      - CHSIDE

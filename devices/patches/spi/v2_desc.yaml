@@ -1,0 +1,22 @@
+# Standard SPI v2 / I2S register descriptions for SVDs omitting them (G050, G0B0).
+
+"?~SPI1,SPI2,SPI3":
+  _modify:
+    "?~CR1":
+      description: SPI control register 1
+    "?~CR2":
+      description: SPI control register 2
+    "?~SR":
+      description: SPI status register
+    "?~DR":
+      description: SPI data register
+    "?~CRCPR":
+      description: SPI CRC polynomial register
+    "?~RXCRCR":
+      description: SPI Rx CRC register
+    "?~TXCRCR":
+      description: SPI Tx CRC register
+    "?~I2SCFGR":
+      description: SPI_I2S configuration register
+    "?~I2SPR":
+      description: SPI_I2S prescaler register

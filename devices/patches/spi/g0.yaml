@@ -1,0 +1,50 @@
+# Common SPI1/I2S1 structural fixes across all 12 STM32G0 devices
+# (RM0444 Rev 6 Section 35.9 and RM0454 Rev 5 Section 27.9).
+
+_modify:
+  SPI*:
+    groupName: SPI
+
+SPI1:
+  _strip: SPI_
+  _delete:
+    _registers:
+      - HWCFGR
+      - VERR
+      - IPIDR
+      - SIDR
+  _include:
+    - ../16bit.yaml
+    - cr2_rst_val.yaml
+    - i2spr_rst_val.yaml
+    - dr8.yaml
+  CR1:
+    _modify:
+      "?~DFF":
+        name: CRCL
+        description: CRC length
+  SR:
+    _modify:
+      "?~TIFRFE":
+        name: FRE
+        description: Frame format error
+  RXCRCR:
+    _modify:
+      "?~RxCRC":
+        name: RXCRC
+  TXCRCR:
+    _modify:
+      "?~TxCRC":
+        name: TXCRC
+  I2SCFGR:
+    _modify:
+      "?~SE2":
+        name: I2SE
+    _delete:
+      - ASTRTEN
+    _add:
+      ASTRTEN:
+        description: Asynchronous start enable
+        bitOffset: 12
+        bitWidth: 1
+        access: read-write
