@@ -68,7 +68,7 @@ Family-specific:
 
 * H7:
   * Update archive to v2.8
-  * Modified FDCAN_RXF1S F1GI/F1PI bit widths and MDIOS_DINRx/DOUTRx address offsets in stm32h745/747/755/757 (#1330)
+  * Modified FDCAN_RXF1S F1GI/F1PI bit widths in stm32h72x/73x/74x/75x/7ax/7bx, and MDIOS_DINRx/DOUTRx address offsets in stm32h745/747/755/757 (#1330)
 
 * H7+:
   * Update archive to v1.3
