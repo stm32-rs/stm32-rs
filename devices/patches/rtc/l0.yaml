@@ -10,6 +10,10 @@ ISR:
       description: RTC_TAMP3 detection flag
       bitWidth: 1
       bitOffset: 15
+PRER:
+  _modify:
+    PREDIV_S:
+      bitWidth: 15
 TAMPCR:
   _modify:
     TAMP2_TRG:
