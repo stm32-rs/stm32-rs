@@ -82,13 +82,13 @@ Family-specific:
   * Update archive to v1.6
 
 * L5:
-  * Modified TIM15_CCR2 address offset and TIM15_CR2 MMS bit width in stm32l552/562
+  * Modified TIM15_CCR2 address offset and TIM15_CR2 MMS bit width in stm32l552/562 (#1335)
 
 * U0:
   * Fix number of interrupt priority bits (NVIC_PRIO_BITS) for stm32u031/73/83
 
 * U5:
-  * Modified TIM15_CR2 MMS bit width, DBGMCU_SR AP_PRESENT bit width and AP_LOCKED bit offset and width in stm32u5xx, and DBGMCU_DBG_AUTH_DEVICE AUTH_ID bit width in stm32u535/545/595/599/5a5/5a9
+  * Modified TIM15_CR2 MMS bit width, DBGMCU_SR AP_PRESENT bit width and AP_LOCKED bit offset and width in stm32u5xx, and DBGMCU_DBG_AUTH_DEVICE AUTH_ID bit width in stm32u535/545/595/599/5a5/5a9 (#1335)
 
 * WB0:
   * Initial support (#1246)
