@@ -85,7 +85,7 @@ Family-specific:
   * Fix number of interrupt priority bits (NVIC_PRIO_BITS) for stm32u031/73/83
 
 * WB:
-  * Modified DBGMCU_C2APB2FZR address offset, FLASH_WRP1BR WRP1B_STRT/WRP1B_END bit offsets and DMAMUX1_CxCR DMAREQ_ID bit width in stm32wb55
+  * Modified DBGMCU_C2APB2FZR address offset, FLASH_WRP1BR WRP1B_STRT/WRP1B_END bit offsets and DMAMUX1_CxCR DMAREQ_ID bit width in stm32wb55 (#1334)
 
 * WB0:
   * Initial support (#1246)
