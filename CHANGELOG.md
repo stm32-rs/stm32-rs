@@ -68,14 +68,14 @@ Family-specific:
   * RCC: Add NoReset variant to reset fields (#1292)
   * TIM: Add missing TIM12 peripheral to STM32H523
   * USB: CHEPnR.DTOGRX and DTOGTX are now also readable (#1291)
-  * Modified EXTI_EXTICR4 address offset in stm32h523/533
+  * Modified EXTI_EXTICR4 address offset in stm32h523/533 (#1333)
 
 * H7:
   * Update archive to v2.8
 
 * H7+:
   * Update archive to v1.3
-  * Modified EXTI register address offsets (RTSR2, FTSR2, SWIER2, IMR1-3, EMR1-3, PR1-2) in stm32h7r/7s
+  * Modified EXTI register address offsets (RTSR2, FTSR2, SWIER2, IMR1-3, EMR1-3, PR1-2) in stm32h7r/7s (#1333)
 
 * L4:
   * Fix L412 LPTIM2, LPUART1, SPI1/2 and RCC interrupts and correct RCC SMENR register reset values (#1244)
