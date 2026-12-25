@@ -45,7 +45,9 @@ DAC:
     - fields/dac/g0.yaml
     - collect/dac/v3.yaml
 
-DBG: {}
+DBG:
+  _include:
+    - patches/dbgmcu/g0_g4_idcode.yaml
 
 DMA1:
   _strip: DMA_
