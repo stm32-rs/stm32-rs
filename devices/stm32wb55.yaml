@@ -65,7 +65,9 @@ CRS:
   _include:
     - fields/crs/crs.yaml
 
-DBGMCU: {}
+DBGMCU:
+  _include:
+    - patches/dbgmcu/wb55_c2apb2fzr.yaml
 
 DMA1:
   _include:
@@ -74,6 +76,7 @@ DMA1:
 
 DMAMUX1:
   _include:
+    - patches/dma/wb55_dmareq_id.yaml
     - fields/dma/dmamux_v1.yaml
     - collect/dma/dmamux.yaml
 
@@ -127,7 +130,9 @@ EXTI:
   C2IMR2:
     _split: IM
 
-Flash: {}
+Flash:
+  _include:
+    - patches/flash/wb55_wrp1br.yaml
 
 GPIO[ABCEH]:
   _include:
