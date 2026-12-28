@@ -55,6 +55,8 @@ DMAMUX:
 
 EXTI:
   _strip: EXTI_
+  _include:
+    - patches/exti/c0_offset.yaml
   _modify:
     _interrupts:
       EXTI4_5:
