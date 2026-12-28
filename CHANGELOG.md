@@ -82,6 +82,9 @@ Family-specific:
   * Update archive to v1.3
   * Modified EXTI register address offsets (RTSR2, FTSR2, SWIER2, IMR1-3, EMR1-3, PR1-2) in stm32h7r/7s (#1333)
 
+* L0:
+  * Modified RTC_PRER PREDIV_S bit width in stm32l0x0/x1/x2/x3 (#1332)
+
 * L4:
   * Fix L412 LPTIM2, LPUART1, SPI1/2 and RCC interrupts and correct RCC SMENR register reset values (#1244)
 
