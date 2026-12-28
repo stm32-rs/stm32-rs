@@ -116,6 +116,7 @@ DTS:
 EXTI:
   _strip: EXTI_
   _include:
+    - patches/exti/h5_exticr4.yaml
     - patches/exti/exti4_5.yaml
     - fields/exti/common.yaml
     - fields/exti/exti_priv.yaml
