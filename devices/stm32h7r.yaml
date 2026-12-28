@@ -74,6 +74,8 @@ ETH:
 
 EXTI:
   _strip: EXTI_
+  _include:
+    - patches/exti/h7rs_offset.yaml
 
 FDCAN1:
   _strip: FDCAN_

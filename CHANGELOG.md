@@ -33,8 +33,14 @@ Family-specific:
   * Modified stm32f100 TIM12_ARR reset value (#1264)
   * Modified reset values for multiple registers in stm32f100.svd (#1269)
 
+* F2:
+  * Modified READY bit offset in SYSCFG_CMPCR (#1328)
+
 * F4:
   * Modified reset values for multiple registers in stm32f405/407/415/417/427/429/437/439 svd files (#1272)
+  * Modified reset values for CAN, GPIOA and RCC peripheral registers for f405/407/415/417/427/429/437/439
+  * Fixed address offsets for FSMC_BWTR3 and BWTR4 registers for f415/f417/f437/f439
+  * Fixed fields of SYSCFG_MEMRMP registers for F415,F417,F437
 
 * F7:
   * F74, F75: Add fields to DBGMCU.CR (#1260) and SYSCFG (#1265)
@@ -56,31 +62,42 @@ Family-specific:
   * TIM: Fix TIM1..15 TISEL/AF1/AF2 registers, TIM1 RCR/BK2BID/ETRSEL, TIM6.EGR size, TIM14.OC1CE, and TIM15.COMG access across STM32G0
   * SPI: Restore missing SPI2 registers on STM32G061 and rename IRQ 26 from SPI2_SPI3 to SPI2 on STM32G050/G051/G061
   * TIM: Fix TIM2.ARR reset value to 0xFFFF_FFFF on STM32G031/G041/G071/G081
+  * DBG: Modified IDCODE DEV_ID bit width in stm32g070/071/081 (#1336)
 
 * G4:
   * Update archive to v3.0
   * UART: remove missing fields, derive UART/LPUART from USART (#1247)
+  * Modified DBGMCU_IDCODE DEV_ID bit width (#1336)
 
 * H5:
   * Update archive to v1.9
   * RCC: Add NoReset variant to reset fields (#1292)
   * TIM: Add missing TIM12 peripheral to STM32H523
   * USB: CHEPnR.DTOGRX and DTOGTX are now also readable (#1291)
+  * Modified EXTI_EXTICR4 address offset in stm32h523/533 (#1333)
 
 * H7:
   * Update archive to v2.8
 
 * H7+:
   * Update archive to v1.3
+  * Modified EXTI register address offsets (RTSR2, FTSR2, SWIER2, IMR1-3, EMR1-3, PR1-2) in stm32h7r/7s (#1333)
+
+* L0:
+  * Modified RTC_PRER PREDIV_S bit width in stm32l0x0/x1/x2/x3 (#1332)
 
 * L4:
   * Fix L412 LPTIM2, LPUART1, SPI1/2 and RCC interrupts and correct RCC SMENR register reset values (#1244)
 
 * L4+:
   * Update archive to v1.6
+  * Modified DBGMCU_IDCODE DEV_ID bit width in stm32l4p5/r5/r9 and CRS_CR TRIM bit width in stm32l4p5 (#1331)
 
 * U0:
   * Fix number of interrupt priority bits (NVIC_PRIO_BITS) for stm32u031/73/83
+
+* WB:
+  * Modified DBGMCU_C2APB2FZR address offset, FLASH_WRP1BR WRP1B_STRT/WRP1B_END bit offsets and DMAMUX1_CxCR DMAREQ_ID bit width in stm32wb55 (#1334)
 
 * WB0:
   * Initial support (#1246)
