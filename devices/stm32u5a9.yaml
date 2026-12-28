@@ -73,7 +73,9 @@ DAC1:
     - fields/dac/u5.yaml
     - collect/dac/v3.yaml
 
-DBGMCU: {}
+DBGMCU:
+  _include:
+    - patches/dbgmcu/u5.yaml
 
 DCACHE1:
   _strip: DCACHE_
@@ -325,6 +327,7 @@ TIM6:
 
 TIM15:
   _include:
+    - patches/tim/v2/tim15_mms.yaml
     - patches/tim/ts.yaml
     - patches/tim/v2/ocm1_bit3.yaml
     - fields/tim/v3/tim15.yaml
