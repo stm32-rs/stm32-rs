@@ -1,0 +1,29 @@
+# TIM16/TIM17 fixes across all 12 STM32G0 devices
+# (RM0444 Rev 6 Section 24.4, RM0454 Rev 5 Section 18.4).
+
+_modify:
+  AF1:
+    resetValue: 0x00000001
+DIER:
+  _delete:
+    - COMDE
+  _add:
+    COMDE:
+      description: COM DMA request enable
+      bitOffset: 13
+      bitWidth: 1
+      access: read-write
+CCMR?_Output:
+  _modify:
+    "?~OC1M1":
+      name: OC1M
+    "?~OC1M2":
+      name: OC1M_3
+    "?~OC1M_2":
+      name: OC1M_3
+AF1:
+  _delete:
+    - BKDFBK1E
+TISEL:
+  _delete:
+    - TI2SEL

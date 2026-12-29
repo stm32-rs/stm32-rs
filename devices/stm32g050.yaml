@@ -3,6 +3,10 @@ _svd: ../svd/stm32g050.svd
 _modify:
   name: STM32G050
 
+_copy:
+  TIM17:
+    from: TIM16
+
 _clear_fields: "*"
 
 _delete:
@@ -207,12 +211,16 @@ TIM15:
     - fields/tim/v2/tim15.yaml
     - collect/tim/ccr.yaml
 
-TIM16:
+TIM1[67]:
   _include:
     - patches/tim/v2/tim16.yaml
-    - patches/tim/v2/oc1m.yaml
+    - patches/tim/g0_tim16_17.yaml
     - fields/tim/v2/tim16.yaml
     - collect/tim/ccr.yaml
+
+TIM17:
+  _include:
+    - collect/tim/g0_tim17.yaml
 
 USART1:
   _include:

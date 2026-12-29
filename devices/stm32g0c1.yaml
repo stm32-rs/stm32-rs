@@ -6,6 +6,8 @@ _modify:
 _clear_fields: "*"
 
 _copy:
+  TIM17:
+    from: TIM16
   TIM3:
     from: TIM2
     baseAddress: 0x40000400
@@ -238,17 +240,19 @@ TIM15:
     - fields/tim/v2/tim15.yaml
     - collect/tim/ccr.yaml
 
+TIM1[67]:
+  _include:
+    - patches/tim/v2/tim16.yaml
+    - patches/tim/g0_tim16_17.yaml
+    - fields/tim/v2/tim16.yaml
+    - collect/tim/ccr.yaml
+
 TIM16:
   _modify:
     _interrupts:
       TIM16:
         name: TIM16_FDCAN_IT0
         description: TIM16 and FDCAN_IT0 global interrupt
-  _include:
-    - patches/tim/v2/tim16.yaml
-    - patches/tim/v2/oc1m.yaml
-    - fields/tim/v2/tim16.yaml
-    - collect/tim/ccr.yaml
 
 TIM17:
   _modify:
@@ -256,6 +260,8 @@ TIM17:
       TIM17:
         name: TIM17_FDCAN_IT1
         description: TIM17 and FDCAN_IT1 global interrupt
+  _include:
+    - collect/tim/g0_tim17.yaml
 
 UCPD1:
   _strip: UCPD_

@@ -65,6 +65,7 @@ Family-specific:
   * SPI: Restore missing SPI2 registers on STM32G061 and rename IRQ 26 from SPI2_SPI3 to SPI2 on STM32G050/G051/G061
   * TIM: Fix TIM2.ARR reset value to 0xFFFF_FFFF on STM32G031/G041/G071/G081
   * DBG: Modified IDCODE DEV_ID bit width in stm32g070/071/081 (#1336)
+  * TIM: Fix TIM16/TIM17 DIER.COMDE, AF1 reset/break bits, CCMR1_Output.OC1M, G071 TISEL.TI2SEL, and separate TIM17 with register derivation across STM32G0
 
 * G4:
   * Update archive to v3.0
