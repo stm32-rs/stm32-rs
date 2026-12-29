@@ -23,6 +23,10 @@ Family-specific:
   * Update archive to v1.5
   * Updated reset values for multiple regsiters in stm32c011/31/71
   * Updated bit widths for multiple flash register subfields in stm32c011/31/71
+  * Modified EXTI register address offsets (RTSR2, FTSR2, SWIER2, RPR2, FPR2) in stm32c051/71/91/92 (#1337)
+  * Modified FLASH_CR PNB bit width in stm32c091/92 (#1337)
+  * Modified RCC_CSR1 LSEDRV bit width in stm32c031 (#1337)
+  * Strip `EXTI_` prefix from EXTI register names in stm32c051/91/92 (#1337)
 
 * F0:
   * Updated reset values for multiple registers in the stm32f0x1/2/8 SVD files (#1274)

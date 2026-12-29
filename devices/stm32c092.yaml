@@ -7,7 +7,13 @@ DBG:
       resetValue: 0x1000044D
       resetMask: 0xFFFFFFFF
 
+EXTI:
+  _strip: EXTI_
+  _include:
+    - patches/exti/c0_offset.yaml
+
 FLASH:
   _strip: FLASH_
   _include:
     - patches/flash/c0_bit_width.yaml
+    - patches/flash/c09_bit_width.yaml
