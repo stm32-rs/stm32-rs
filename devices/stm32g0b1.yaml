@@ -64,7 +64,10 @@ DMA2:
 DMAMUX:
   _strip: DMAMUX_
   _include:
+    - patches/dma/g0_dmamux_12ch.yaml
+    - patches/dma/g0_dmamux_dmareq_id.yaml
     - fields/dma/dmamux_v1.yaml
+    - fields/dma/dmamux/g0.yaml
     - collect/dma/dmamux.yaml
 
 EXTI:
