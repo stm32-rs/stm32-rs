@@ -1,0 +1,9 @@
+_modify:
+  ISR:
+    resetValue: 0x008000C0
+ISR:
+  _modify:
+    RXNE:
+      name: RXFNE
+    TXE:
+      name: TXFNF

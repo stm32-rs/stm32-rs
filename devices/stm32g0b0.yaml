@@ -6,10 +6,16 @@ _modify:
     groupName: SPI
 
 _copy:
+  USART4:
+    from: USART1
   TIM17:
     from: TIM16
   SPI3:
     from: SPI1
+
+_derive:
+  USART5: USART4
+  USART6: USART4
 
 _clear_fields: "*"
 
@@ -232,6 +238,20 @@ USART1:
   _include:
     - patches/usart/g0_CR1.yaml
     - fields/usart/v4/B.yaml
+
+USART3:
+  _modify:
+    _interrupts:
+      USART3_USART4_USART5_USART6_LPUART1:
+        name: USART3_USART4_USART5_USART6
+        description: USART3,4,5,6 global interrupt
+
+USART4:
+  _include:
+    - patches/usart/g0_CR1.yaml
+    - patches/usart/g0_strip_to_basic.yaml
+    - fields/usart/v4/g0_basic.yaml
+    - collect/usart/v4/g0_basic_derive.yaml
 
 USB:
   _strip: USB_

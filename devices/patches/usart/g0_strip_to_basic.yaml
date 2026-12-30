@@ -1,0 +1,73 @@
+# BASIC USART feature set on STM32G0 (RM0444 Tables 183-184, RM0454 Tables 120-121):
+# omits Smartcard, IrDA, LIN, Dual clock / Stop wake-up, Receiver timeout,
+# Modbus, Auto baud rate, Tx/Rx FIFO, and Prescaler.
+
+_delete:
+  _registers:
+    - GTPR
+    - RTOR
+    - PRESC
+_modify:
+  ISR:
+    resetValue: 0x000000C0
+CR1:
+  _delete:
+    - UESM
+    - RTOIE
+    - EOBIE
+    - FIFOEN
+    - TXFEIE
+    - RXFFIE
+CR2:
+  _delete:
+    - LBDL
+    - LBDIE
+    - LINEN
+    - ABREN
+    - ABRMOD
+    - RTOEN
+CR3:
+  _delete:
+    - IREN
+    - IRLP
+    - NACK
+    - SCEN
+    - SCARCNT
+    - WUS
+    - WUFIE
+    - TXFTIE
+    - TCBGTIE
+    - RXFTCFG
+    - RXFTIE
+    - TXFTCFG
+RQR:
+  _delete:
+    - ABRRQ
+    - TXFRQ
+ISR:
+  _delete:
+    - LBDF
+    - RTOF
+    - EOBF
+    - ABRE
+    - ABRF
+    - WUF
+    - REACK
+    - TXFE
+    - RXFF
+    - TCBGT
+    - RXFT
+    - TXFT
+  _modify:
+    "?~RXFNE":
+      name: RXNE
+    "?~TXFNF":
+      name: TXE
+ICR:
+  _delete:
+    - TXFECF
+    - TCBGTCF
+    - LBDCF
+    - RTOCF
+    - EOBCF
+    - WUCF
