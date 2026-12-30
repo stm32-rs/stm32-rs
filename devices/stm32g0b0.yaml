@@ -2,10 +2,14 @@ _svd: ../svd/stm32g0b0.svd
 
 _modify:
   name: STM32G0B0
+  SPI*:
+    groupName: SPI
 
 _copy:
   TIM17:
     from: TIM16
+  SPI3:
+    from: SPI1
 
 _clear_fields: "*"
 
@@ -114,11 +118,16 @@ RTC:
     - collect/rtc/alarm.yaml
 
 SPI1:
-  _strip: SPI_
   _include:
-    - patches/16bit.yaml
-    - patches/spi/dr8.yaml
+    - patches/spi/g0.yaml
+    - patches/spi/v2_desc.yaml
     - fields/spi/spi_v2.yaml
+
+SPI3:
+  _include:
+    - patches/spi/g0_no_i2s.yaml
+    - patches/spi/v2_desc.yaml
+    - collect/spi/g0_no_i2s.yaml
 
 SYSCFG:
   _include: fields/syscfg/syscfg_g0_usart4.yaml

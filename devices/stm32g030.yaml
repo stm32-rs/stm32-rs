@@ -5,6 +5,8 @@ _delete:
 
 _modify:
   name: STM32G030
+  SPI*:
+    groupName: SPI
   TIM2:
     name: TIM3
     baseAddress: 0x40000400
@@ -12,6 +14,8 @@ _modify:
 _copy:
   TIM17:
     from: TIM16
+  SPI2:
+    from: SPI1
 
 _clear_fields: "*"
 
@@ -133,10 +137,13 @@ RTC:
 
 SPI1:
   _include:
-    - patches/16bit.yaml
-    - patches/spi/dr8.yaml
-    - patches/spi/g0_rename_registers.yaml
+    - patches/spi/g0.yaml
     - fields/spi/spi_v2.yaml
+
+SPI2:
+  _include:
+    - patches/spi/g0_no_i2s.yaml
+    - collect/spi/g0_no_i2s.yaml
 
 SYSCFG:
   _include: fields/syscfg/syscfg_g0_usart2.yaml

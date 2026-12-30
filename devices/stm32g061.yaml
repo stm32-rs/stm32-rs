@@ -2,6 +2,10 @@ _svd: ../svd/stm32g061.svd
 
 _modify:
   name: STM32G061
+  SPI*:
+    groupName: SPI
+  SPI2:
+    baseAddress: "0x40003800"
 
 _clear_fields: "*"
 
@@ -16,11 +20,8 @@ _copy:
     baseAddress: 0x40000400
   SPI1:
     from: ../svd/stm32g051.svd:SPI1
-
-_derive:
   SPI2:
-    _from: SPI1
-    baseAddress: 0x40003800
+    from: SPI1
 
 ADC:
   _strip: ADC_
@@ -146,18 +147,22 @@ RTC:
     - collect/rtc/alarm.yaml
 
 SPI1:
-  _strip: SPI_
   _include:
-    - patches/16bit.yaml
-    - patches/spi/dr8.yaml
+    - patches/spi/g0.yaml
     - fields/spi/spi_v2.yaml
 
 SPI2:
+  _delete:
+    _interrupts:
+      - SPI1
   _add:
     _interrupts:
       SPI2:
         description: SPI2 global interrupt
         value: 26
+  _include:
+    - patches/spi/g0_no_i2s.yaml
+    - collect/spi/g0_no_i2s.yaml
 
 SYSCFG:
   _include: fields/syscfg/syscfg_g0_usart2.yaml

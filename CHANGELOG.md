@@ -70,6 +70,8 @@ Family-specific:
   * TIM: Fix TIM2.ARR reset value to 0xFFFF_FFFF on STM32G031/G041/G071/G081
   * DBG: Modified IDCODE DEV_ID bit width in stm32g070/071/081 (#1336)
   * TIM: Fix TIM16/TIM17 DIER.COMDE, AF1 reset/break bits, CCMR1_Output.OC1M, G071 TISEL.TI2SEL, and separate TIM17 with register derivation across STM32G0
+  * SPI: Add missing I2SCFGR.ASTRTEN field, fix CR2 and I2SPR reset values, normalize RXCRC/TXCRC field names and register descriptions, and remove undocumented HWCFGR/VERR/IPIDR/SIDR registers across STM32G0
+  * SPI: Remove non-existent I2SCFGR, I2SPR, and SR.UDR/CHSIDE from SPI-only SPI2 (STM32G030..G081) and SPI3 (STM32G0B0/G0B1/G0C1) while deriving shared SPI registers from SPI1
   * TIM: Align TIM2/TIM3/TIM4 CNT and CNT16/CNT32 alternate-register widths, make CNT.UIFCPY read-only, add UIFREMAP/UIFCPY enums, and add TIM6/TIM7 CNT16 safe range
 
 * G4:
