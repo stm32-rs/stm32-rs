@@ -161,6 +161,7 @@ TIM1:
     - patches/tim/v2/oc5m_bit3.yaml
     - patches/tim/dmab_32.yaml
     - fields/tim/v2/tim1.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
   _modify:
     _interrupts:
@@ -177,13 +178,17 @@ TIM3:
     - patches/tim/v2/tim3.yaml
     - patches/tim/ts.yaml
     - patches/tim/tim_ch_16bit_l.yaml
+    - patches/tim/g0_tim3_cnt.yaml
     - fields/tim/v2/tim3.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
 
 TIM6:
   _include:
     - patches/tim/v2/tim6.yaml
+    - patches/tim/g0_cnt_uifcpy_ro.yaml
     - fields/tim/v2/tim6.yaml
+    - fields/tim/tim_uifremap.yaml
   _modify:
     _interrupts:
       TIM6_DAC_LPTIM1:
@@ -203,7 +208,9 @@ TIM14:
   _include:
     - patches/tim/v2/tim13.yaml
     - patches/tim/icpsc.yaml
+    - patches/tim/g0_cnt_uifcpy_ro.yaml
     - fields/tim/v2/tim13.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
 
 TIM15:
@@ -251,6 +258,7 @@ TIM15:
     - patches/tim/v2/oc1m.yaml
     - patches/tim/v2/oc2m.yaml
     - fields/tim/v2/tim15.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
 
 TIM1[67]:
@@ -258,6 +266,7 @@ TIM1[67]:
     - patches/tim/v2/tim16.yaml
     - patches/tim/g0_tim16_17.yaml
     - fields/tim/v2/tim16.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
 
 TIM17:

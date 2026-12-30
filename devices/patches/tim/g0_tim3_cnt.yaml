@@ -1,0 +1,14 @@
+# TIM3 16-bit CNT + read-only UIFCPY layout alongside CNT16 alternate register.
+
+CNT:
+  _modify:
+    "?~CNT":
+      description: Counter value
+      bitWidth: 16
+      access: read-write
+    "?~CNT_L":
+      access: read-write
+  _delete:
+    - UIFCPY
+_include:
+  - v2/add_uifcpy.yaml
