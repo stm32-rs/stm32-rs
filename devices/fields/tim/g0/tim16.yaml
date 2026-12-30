@@ -1,0 +1,17 @@
+_include:
+  - bdtr_af.yaml
+DIER:
+  COMDE:
+    Disabled: [0, COM DMA request disabled]
+    Enabled: [1, COM DMA request enabled]
+DCR:
+  DBL: [0, 17]
+  DBA: [0, 31]
+DMAR:
+  DMAB: [0, 0xFFFF]
+TISEL:
+  TI1SEL:
+    Selected: [0, TIM16_CH1 input]
+    LSI: [1, LSI]
+    LSE: [2, LSE]
+    RTC_Wakeup: [3, RTC wakeup]

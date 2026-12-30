@@ -1,0 +1,76 @@
+_include:
+  - bdtr_af.yaml
+CR2:
+  TI1S:
+    Normal: [0, The TIMx_CH1 pin is connected to TI1 input]
+    XOR: [1, "The TIMx_CH1, CH2 pins are connected to the TI1 input (XOR combination)"]
+  MMS:
+    Reset: [0, The UG bit from the TIMx_EGR register is used as trigger output (TRGO)]
+    Enable: [1, "The counter enable signal, CNT_EN, is used as trigger output (TRGO)"]
+    Update: [2, The update event is selected as trigger output (TRGO)]
+    ComparePulse:
+      [
+        3,
+        "The trigger output sends a positive pulse when the CC1IF flag is to be set, as soon as a capture or a compare match occurred (TRGO)",
+      ]
+    CompareOC1: [4, OC1REFC signal is used as trigger output (TRGO)]
+    CompareOC2: [5, OC2REFC signal is used as trigger output (TRGO)]
+SMCR:
+  MSM:
+    NoSync: [0, No action]
+    Sync:
+      [
+        1,
+        The effect of an event on the trigger input (TRGI) is delayed to allow a perfect synchronization between the current timer and its slaves (through TRGO),
+      ]
+  TS:
+    ITR0: [0, Internal Trigger 0 (ITR0)]
+    ITR1: [1, Internal Trigger 1 (ITR1)]
+    ITR2: [2, Internal Trigger 2 (ITR2)]
+    ITR3: [3, Internal Trigger 3 (ITR3)]
+    TI1F_ED: [4, TI1 Edge Detector (TI1F_ED)]
+    TI1FP1: [5, Filtered Timer Input 1 (TI1FP1)]
+    TI2FP2: [6, Filtered Timer Input 2 (TI2FP2)]
+  TS2:
+    Normal: [0, "Trigger selection uses TS[2:0]"]
+  SMS_3:
+    Disabled: [0, "Slave mode selection uses SMS[2:0]"]
+    CombinedResetTrigger:
+      [
+        1,
+        "SMS[2:0] must be 000. Combined reset + trigger mode - Rising edge of the selected trigger input (TRGI) reinitializes the counter, generates an update of the registers and starts the counter",
+      ]
+  SMS:
+    DisabledOrCombined:
+      [
+        0,
+        "Slave mode disabled - if CEN = 1 then the prescaler is clocked directly by the internal clock (or Combined reset + trigger mode when SMS_3 = 1)",
+      ]
+    ResetMode:
+      [
+        4,
+        Reset Mode - Rising edge of the selected trigger input (TRGI) reinitializes the counter and generates an update of the registers,
+      ]
+    GatedMode:
+      [
+        5,
+        Gated Mode - The counter clock is enabled when the trigger input (TRGI) is high. The counter stops (but is not reset) as soon as the trigger becomes low,
+      ]
+    TriggerMode:
+      [
+        6,
+        Trigger Mode - The counter starts at a rising edge of the trigger TRGI (but it is not reset),
+      ]
+    ExtClockMode: [7, External Clock Mode 1 - Rising edges of the selected trigger (TRGI) clock the counter]
+DCR:
+  DBL: [0, 17]
+  DBA: [0, 31]
+DMAR:
+  DMAB: [0, 0xFFFF]
+TISEL:
+  TI1SEL:
+    Selected: [0, TIM15_CH1 input]
+    TIM3_IC1: [2, TIM3_IC1]
+  TI2SEL:
+    Selected: [0, TIM15_CH2 input]
+    TIM3_IC2: [2, TIM3_IC2]

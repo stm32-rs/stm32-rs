@@ -1,0 +1,17 @@
+_include:
+  - mms_smcr.yaml
+SMCR:
+  TS2: [0, 1]
+DMAR:
+  DMAB: [0, 0xFFFF]
+AF1:
+  ETRSEL:
+    Legacy: [0, ETR legacy mode]
+    LSE: [3, LSE clock]
+TISEL:
+  TI1SEL:
+    Selected: [0, TIM2_CH1 input]
+  TI2SEL:
+    Selected: [0, TIM2_CH2 input]
+  "?~TI3SEL":
+    Selected: [0, TIM2_CH3 input]

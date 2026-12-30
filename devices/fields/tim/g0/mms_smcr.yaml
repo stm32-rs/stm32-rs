@@ -1,0 +1,63 @@
+CR2:
+  MMS:
+    Reset: [0, The UG bit from the TIMx_EGR register is used as trigger output (TRGO)]
+    Enable: [1, "The counter enable signal, CNT_EN, is used as trigger output (TRGO)"]
+    Update: [2, The update event is selected as trigger output (TRGO)]
+    ComparePulse:
+      [
+        3,
+        "The trigger output sends a positive pulse when the CC1IF flag is to be set, as soon as a capture or a compare match occurred (TRGO)",
+      ]
+    CompareOC1: [4, OC1REFC signal is used as trigger output (TRGO)]
+    CompareOC2: [5, OC2REFC signal is used as trigger output (TRGO)]
+    CompareOC3: [6, OC3REFC signal is used as trigger output (TRGO)]
+    CompareOC4: [7, OC4REFC signal is used as trigger output (TRGO)]
+SMCR:
+  TS:
+    ITR0: [0, Internal Trigger 0 (ITR0)]
+    ITR1: [1, Internal Trigger 1 (ITR1)]
+    ITR2: [2, Internal Trigger 2 (ITR2)]
+    ITR3: [3, Internal Trigger 3 (ITR3)]
+    TI1F_ED: [4, TI1 Edge Detector (TI1F_ED)]
+    TI1FP1: [5, Filtered Timer Input 1 (TI1FP1)]
+    TI2FP2: [6, Filtered Timer Input 2 (TI2FP2)]
+    ETRF: [7, External Trigger input (ETRF)]
+  OCCS:
+    OcrefClrInput: [0, OCREF_CLR_INT is connected to the OCREF_CLR input]
+    ETRF: [1, OCREF_CLR_INT is connected to ETRF]
+  SMS_3:
+    Disabled: [0, "Slave mode selection uses SMS[2:0]"]
+    CombinedResetTrigger:
+      [
+        1,
+        "SMS[2:0] must be 000. Combined reset + trigger mode - Rising edge of the selected trigger input (TRGI) reinitializes the counter, generates an update of the registers and starts the counter",
+      ]
+  SMS:
+    DisabledOrCombined:
+      [
+        0,
+        "Slave mode disabled - if CEN = 1 then the prescaler is clocked directly by the internal clock (or Combined reset + trigger mode when SMS_3 = 1)",
+      ]
+    EncoderMode1: [1, Encoder mode 1 - Counter counts up/down on TI1FP1 edge depending on TI2FP2 level]
+    EncoderMode2: [2, Encoder mode 2 - Counter counts up/down on TI2FP2 edge depending on TI1FP1 level]
+    EncoderMode3:
+      [
+        3,
+        Encoder mode 3 - Counter counts up/down on both TI1FP1 and TI2FP2 edges depending on the level of the other input,
+      ]
+    ResetMode:
+      [
+        4,
+        Reset Mode - Rising edge of the selected trigger input (TRGI) reinitializes the counter and generates an update of the registers,
+      ]
+    GatedMode:
+      [
+        5,
+        Gated Mode - The counter clock is enabled when the trigger input (TRGI) is high. The counter stops (but is not reset) as soon as the trigger becomes low,
+      ]
+    TriggerMode:
+      [
+        6,
+        Trigger Mode - The counter starts at a rising edge of the trigger TRGI (but it is not reset),
+      ]
+    ExtClockMode: [7, External Clock Mode 1 - Rising edges of the selected trigger (TRGI) clock the counter]
