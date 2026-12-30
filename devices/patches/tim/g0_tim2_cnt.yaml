@@ -1,0 +1,17 @@
+# TIM2 31-bit CNT + read-only UIFCPY layout alongside CNT32 alternate register.
+
+_delete:
+  _registers:
+    - CNT_ALTERNATE5
+CNT:
+  _delete:
+    - CNT_H
+    - CNT_L
+  _add:
+    CNT:
+      description: Counter value
+      bitOffset: 0
+      bitWidth: 31
+      access: read-write
+_include:
+  - v2/add_uifcpy.yaml

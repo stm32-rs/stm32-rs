@@ -148,6 +148,7 @@ TIM1:
     - patches/tim/v2/oc3m.yaml
     - patches/tim/v2/oc5m_bit3.yaml
     - fields/tim/v2/tim1.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
   _modify:
     _interrupts:
@@ -159,11 +160,6 @@ TIM3:
     _modify:
       ARR:
         bitWidth: 16
-  CNT:
-    _modify:
-      CNT:
-        description: Counter value
-        bitWidth: 16
   _include:
     - patches/tim/v2/cnt_alternate.yaml
     - patches/tim/v2/tim3.yaml
@@ -171,7 +167,9 @@ TIM3:
     - patches/tim/ts.yaml
     - patches/tim/tim_ccrx_16bit.yaml
     - patches/tim/v2/oc1m1.yaml
+    - patches/tim/g0_tim3_cnt.yaml
     - fields/tim/v2/tim3.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
 
 TIM6:
@@ -182,13 +180,17 @@ TIM6:
         description: TIM6 global interrupt
   _include:
     - patches/tim/v2/tim6.yaml
+    - patches/tim/g0_cnt_uifcpy_ro.yaml
     - fields/tim/v2/tim6.yaml
+    - fields/tim/tim_uifremap.yaml
 
 TIM14:
   _include:
     - patches/tim/v2/tim13.yaml
     - patches/tim/v2/oc1m.yaml
+    - patches/tim/g0_cnt_uifcpy_ro.yaml
     - fields/tim/v2/tim13.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
 
 TIM15:
@@ -199,6 +201,7 @@ TIM15:
     - patches/tim/v2/oc1m.yaml
     - patches/tim/v2/oc2m.yaml
     - fields/tim/v2/tim15.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
 
 TIM1[67]:
@@ -206,6 +209,7 @@ TIM1[67]:
     - patches/tim/v2/tim16.yaml
     - patches/tim/g0_tim16_17.yaml
     - fields/tim/v2/tim16.yaml
+    - fields/tim/tim_uifremap.yaml
     - collect/tim/ccr.yaml
 
 TIM17:
