@@ -324,6 +324,10 @@ USART4:
     - fields/usart/v4/g0_basic.yaml
     - collect/usart/v4/g0_basic_derive.yaml
 
+LPUART[1]:
+  _include:
+    - collect/usart/v4/g0_lpuart_ne.yaml
+
 USB:
   _strip: USB_
   _include:

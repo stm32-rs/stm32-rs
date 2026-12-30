@@ -75,6 +75,7 @@ Family-specific:
   * TIM: Align TIM2/TIM3/TIM4 CNT and CNT16/CNT32 alternate-register widths, make CNT.UIFCPY read-only, add UIFREMAP/UIFCPY enums, and add TIM6/TIM7 CNT16 safe range
   * TIM: Add MMS/MMS2, SMS/TS/OCCS, BDTR/AF1/AF2 break, CCR5, per-die OR1/ETRSEL/TISEL mux enums, and DCR/DMAR safe ranges for STM32G0
   * USART: Align USART1 ISR reset value (0x008000C0) and ISR.{NE,RXFNE,TXFNF}/ICR.NECF names on G030..G081, separate BASIC USART instances (USART2 on G03x..G06x, USART3/4 on G07x/G08x, USART4..6 on G0Bx/G0Cx) removing unsupported FULL-only registers/fields while deriving shared registers/fields from USART1, move G070 IRQ 29 to USART3, and rename G0B0 IRQ 29 to USART3_USART4_USART5_USART6
+  * LPUART: Rename LPUART to LPUART1 on G031/041/071/081, align ISR.{NE,RXFNE,TXFNF}, ICR.NECF, and IRQ 29 names with RM0444, remove bogus RQR.ABRRQ, non-existent USART fields from CR1/ISR on G051/061, and undocumented HWCFGR/VERR/IPIDR/SIDR registers, fix ISR reset value (0x008000C0), add missing LPUART1 IRQ 29 on G051/061, and derive shared registers/fields from USART1 across STM32G0x1
 
 * G4:
   * Update archive to v3.0

@@ -1,0 +1,10 @@
+_include:
+  - common_derive.yaml
+ISR:
+  _derive:
+    NE: USART1.ISR.NE
+    RXFNE: USART1.ISR.RXFNE
+    TXFNF: USART1.ISR.TXFNF
+ICR:
+  _derive:
+    NECF: USART1.ICR.NECF

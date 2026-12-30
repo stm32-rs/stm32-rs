@@ -4,6 +4,8 @@ _modify:
   name: STM32G031
   SPI*:
     groupName: SPI
+  LPUART:
+    name: LPUART1
 
 _clear_fields: "*"
 
@@ -119,11 +121,17 @@ LPTIM2:
         description: LPTIM2 global interrupt
         value: 18
 
-LPUART:
+LPUART1:
+  _modify:
+    _interrupts:
+      USART3_USART4_LPUART1:
+        name: LPUART1
+        description: LPUART1 global interrupt
   _include:
     - patches/usart/dedt0.yaml
     - patches/usart/merge_CR2_ADDx_fields.yaml
     - patches/usart/rename_CR2_DATAINV_field.yaml
+    - patches/usart/g0_lpuart.yaml
     - fields/usart/v4/lp_wl.yaml
 
 PWR:
@@ -245,6 +253,10 @@ USART2:
     - patches/usart/g0_strip_to_basic.yaml
     - fields/usart/v4/g0_basic.yaml
     - collect/usart/v4/g0_basic_derive.yaml
+
+LPUART[1]:
+  _include:
+    - collect/usart/v4/g0_lpuart_ne.yaml
 
 VREFBUF: {}
 

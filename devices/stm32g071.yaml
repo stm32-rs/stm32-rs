@@ -6,6 +6,8 @@ _modify:
     groupName: SPI
   COMP:
     groupName: COMP
+  LPUART:
+    name: LPUART1
 
 _clear_fields: "*"
 
@@ -106,11 +108,12 @@ IWDG:
 HDMI_CEC:
   _strip: CEC_
 
-LPUART:
+LPUART1:
   _include:
     - patches/usart/dedt0.yaml
     - patches/usart/merge_CR2_ADDx_fields.yaml
     - patches/usart/rename_CR2_DATAINV_field.yaml
+    - patches/usart/g0_lpuart.yaml
     - fields/usart/v4/lp_wl.yaml
 
 PWR:
@@ -284,6 +287,10 @@ USART3:
     - patches/usart/g0_strip_to_basic.yaml
     - fields/usart/v4/g0_basic.yaml
     - collect/usart/v4/g0_basic_derive.yaml
+
+LPUART[1]:
+  _include:
+    - collect/usart/v4/g0_lpuart_ne.yaml
 
 VREFBUF:
   _strip: VREFBUF_
