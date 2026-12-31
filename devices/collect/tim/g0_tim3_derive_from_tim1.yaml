@@ -1,0 +1,63 @@
+_derive:
+  CR1: TIM1.CR1
+  CCMR1_Output: TIM1.CCMR1_Output
+  CCMR1_Input: TIM1.CCMR1_Input
+  CCMR2_Output: TIM1.CCMR2_Output
+  CCMR2_Input: TIM1.CCMR2_Input
+  CNT: TIM1.CNT
+  CNT16: TIM1.CNT16
+  PSC: TIM1.PSC
+  ARR: TIM1.ARR
+  CCR%s: TIM1.CCR%s
+  DCR: TIM1.DCR
+  "?~OR1": TIM1.OR1
+
+CR2:
+  _derive:
+    CCDS: TIM1.CR2.CCDS
+    MMS: TIM1.CR2.MMS
+    TI1S: TIM1.CR2.TI1S
+
+SMCR:
+  _derive:
+    ECE: TIM1.SMCR.ECE
+    ETF: TIM1.SMCR.ETF
+    ETP: TIM1.SMCR.ETP
+    ETPS: TIM1.SMCR.ETPS
+    MSM: TIM1.SMCR.MSM
+    OCCS: TIM1.SMCR.OCCS
+    SMS: TIM1.SMCR.SMS
+    SMS_3: TIM1.SMCR.SMS_3
+    TS: TIM1.SMCR.TS
+
+DIER:
+  _derive:
+    CC%sDE: TIM1.DIER.CC%sDE
+    CC%sIE: TIM1.DIER.CC%sIE
+    TDE: TIM1.DIER.TDE
+    TIE: TIM1.DIER.TIE
+    UDE: TIM1.DIER.UDE
+    UIE: TIM1.DIER.UIE
+
+SR:
+  _derive:
+    CC%sIF: TIM1.SR.CC%sIF
+    CC%sOF: TIM1.SR.CC%sOF
+    TIF: TIM1.SR.TIF
+    UIF: TIM1.SR.UIF
+
+EGR:
+  _derive:
+    CC%sG: TIM1.EGR.CC%sG
+    TG: TIM1.EGR.TG
+    UG: TIM1.EGR.UG
+
+CCER:
+  _derive:
+    CC%sE: TIM1.CCER.CC%sE
+    CC%sP: TIM1.CCER.CC%sP
+
+TISEL:
+  _derive:
+    TI1SEL: TIM1.TISEL.TI1SEL
+    TI2SEL: TIM1.TISEL.TI2SEL

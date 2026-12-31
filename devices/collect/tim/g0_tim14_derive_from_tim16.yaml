@@ -1,0 +1,30 @@
+_derive:
+  CR1: TIM16.CR1
+  CCMR1_Output: TIM16.CCMR1_Output
+  CCMR1_Input: TIM16.CCMR1_Input
+  CNT: TIM16.CNT
+  CNT16: TIM16.CNT16
+  PSC: TIM16.PSC
+  ARR: TIM16.ARR
+  CCR%s: TIM16.CCR%s
+
+DIER:
+  _derive:
+    CC%sIE: TIM16.DIER.CC%sIE
+    UIE: TIM16.DIER.UIE
+
+SR:
+  _derive:
+    CC%sIF: TIM16.SR.CC%sIF
+    CC%sOF: TIM16.SR.CC%sOF
+    UIF: TIM16.SR.UIF
+
+EGR:
+  _derive:
+    CC%sG: TIM16.EGR.CC%sG
+    UG: TIM16.EGR.UG
+
+CCER:
+  _derive:
+    CC%sE: TIM16.CCER.CC%sE
+    CC%sP: TIM16.CCER.CC%sP

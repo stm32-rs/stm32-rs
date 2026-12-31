@@ -1,0 +1,27 @@
+_derive:
+  CNT: TIM1.CNT
+  CNT16: TIM1.CNT16
+  PSC: TIM1.PSC
+  ARR: TIM1.ARR
+
+CR1:
+  _derive:
+    ARPE: TIM1.CR1.ARPE
+    CEN: TIM1.CR1.CEN
+    OPM: TIM1.CR1.OPM
+    UDIS: TIM1.CR1.UDIS
+    UIFREMAP: TIM1.CR1.UIFREMAP
+    URS: TIM1.CR1.URS
+
+DIER:
+  _derive:
+    UDE: TIM1.DIER.UDE
+    UIE: TIM1.DIER.UIE
+
+SR:
+  _derive:
+    UIF: TIM1.SR.UIF
+
+EGR:
+  _derive:
+    UG: TIM1.EGR.UG

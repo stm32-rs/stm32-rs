@@ -259,6 +259,30 @@ TIM17:
     - fields/tim/g0/tim17.yaml
     - collect/tim/g0_tim17.yaml
 
+TIM[3]:
+  _include:
+    - collect/tim/g0_tim3_derive_from_tim1.yaml
+
+TIM[2]:
+  _include:
+    - collect/tim/g0_tim2_derive_from_tim3.yaml
+
+TIM[6]:
+  _include:
+    - collect/tim/g0_tim6_derive_from_tim1.yaml
+
+TIM1[6]:
+  _include:
+    - collect/tim/g0_tim16_derive_from_tim1.yaml
+
+TIM1[4]:
+  _include:
+    - collect/tim/g0_tim14_derive_from_tim16.yaml
+
+TIM1[5]:
+  _include:
+    - collect/tim/g0_tim15_derive_from_tim16.yaml
+
 UCPD1:
   _include:
     - patches/ucpd/rxordseten_split.yaml
