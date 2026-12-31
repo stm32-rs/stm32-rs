@@ -1,0 +1,27 @@
+# STM32G031/G041/G071/G081 LPUART1 register fixes (RM0444 Rev 6 Section 34.7).
+
+_delete:
+  _registers:
+    - HWCFGR2
+    - HWCFGR1
+    - VERR
+    - IPIDR
+    - SIDR
+_modify:
+  ISR:
+    resetValue: 0x008000C0
+RQR:
+  _delete:
+    - ABRRQ
+ISR:
+  _modify:
+    NF:
+      name: NE
+    RXNE:
+      name: RXFNE
+    TXE:
+      name: TXFNF
+ICR:
+  _modify:
+    NCF:
+      name: NECF

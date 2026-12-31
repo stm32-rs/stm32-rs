@@ -6,10 +6,14 @@ _modify:
     groupName: SPI
   COMP:
     groupName: COMP
+  LPUART:
+    name: LPUART1
 
 _clear_fields: "*"
 
 _copy:
+  USART3:
+    from: USART1
   TIM17:
     from: TIM16
   SPI2:
@@ -17,6 +21,9 @@ _copy:
   TIM3:
     from: TIM2
     baseAddress: 0x40000400
+
+_derive:
+  USART4: USART3
 
 ADC:
   _strip: ADC_
@@ -109,11 +116,12 @@ IWDG:
 HDMI_CEC:
   _strip: CEC_
 
-LPUART:
+LPUART1:
   _include:
     - patches/usart/dedt0.yaml
     - patches/usart/merge_CR2_ADDx_fields.yaml
     - patches/usart/rename_CR2_DATAINV_field.yaml
+    - patches/usart/g0_lpuart.yaml
     - fields/usart/v4/lp_wl.yaml
 
 PWR:
@@ -261,7 +269,19 @@ UCPD1:
 USART1:
   _include:
     - patches/usart/g0.yaml
+    - patches/usart/g0_full.yaml
     - fields/usart/v4/B.yaml
+
+USART3:
+  _include:
+    - patches/usart/g0.yaml
+    - patches/usart/g0_strip_to_basic.yaml
+    - fields/usart/v4/g0_basic.yaml
+    - collect/usart/v4/g0_basic_derive.yaml
+
+LPUART[1]:
+  _include:
+    - collect/usart/v4/g0_lpuart_ne.yaml
 
 VREFBUF:
   _strip: VREFBUF_

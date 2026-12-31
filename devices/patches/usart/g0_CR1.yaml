@@ -1,6 +1,7 @@
 _delete:
-  - CR1_FIFO_DISABLED
-  - ISR_FIFO_DISABLED
+  _registers:
+    - CR1_FIFO_DISABLED
+    - ISR_FIFO_DISABLED
 _modify:
   CR1_FIFO_ENABLED:
     name: CR1

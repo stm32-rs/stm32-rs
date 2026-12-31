@@ -19,3 +19,11 @@ BRR:
       description: Baud rate
       bitOffset: 0
       bitWidth: 16
+ISR:
+  _modify:
+    NF:
+      name: NE
+ICR:
+  _modify:
+    NCF:
+      name: NECF

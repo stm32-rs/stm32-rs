@@ -16,6 +16,8 @@ _modify:
     name: SYSCFG
 
 _copy:
+  USART3:
+    from: USART1
   TIM17:
     from: TIM16
   SPI2:
@@ -34,7 +36,7 @@ _delete:
 
 _derive:
   TIM7: TIM6
-  USART3: USART1
+  USART4: USART3
 
 ADC:
   _strip: ADC_
@@ -288,6 +290,14 @@ TIM17:
     - collect/tim/g0_tim17.yaml
 
 USART1:
+  _include:
+    - patches/usart/g0.yaml
+    - patches/usart/g0_full.yaml
+    - fields/usart/v4/B.yaml
+
+USART3:
+  _delete:
+    _interrupts: "*"
   _add:
     _interrupts:
       USART3_USART4:
@@ -295,11 +305,9 @@ USART1:
         value: 29
   _include:
     - patches/usart/g0.yaml
-    - fields/usart/v4/B.yaml
-
-USART3:
-  _delete:
-    _interrupts: "*"
+    - patches/usart/g0_strip_to_basic.yaml
+    - fields/usart/v4/g0_basic.yaml
+    - collect/usart/v4/g0_basic_derive.yaml
 
 WWDG:
   _modify:

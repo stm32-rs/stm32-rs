@@ -13,6 +13,8 @@ _delete:
   - GPIOE
 
 _copy:
+  USART2:
+    from: USART1
   TIM17:
     from: TIM16
   TIM3:
@@ -114,6 +116,25 @@ HDMI_CEC:
 
 LPUART1:
   _strip: LPUART_
+  _add:
+    _interrupts:
+      LPUART1:
+        description: LPUART1 global interrupt
+        value: 29
+  CR1:
+    _delete:
+      - OVER8
+      - RTOIE
+      - EOBIE
+  ISR:
+    _delete:
+      - LBDF
+      - RTOF
+      - EOBF
+      - UDR
+      - ABRE
+      - ABRF
+      - TCBGT
   _include:
     - patches/usart/rename_CR1_ISR_enabled_disabled.yaml
     - fields/usart/v4/lp_wl.yaml
@@ -289,6 +310,17 @@ USART1:
   _include:
     - patches/usart/g0_CR1.yaml
     - fields/usart/v4/B.yaml
+
+USART2:
+  _include:
+    - patches/usart/g0_CR1.yaml
+    - patches/usart/g0_strip_to_basic.yaml
+    - fields/usart/v4/g0_basic.yaml
+    - collect/usart/v4/g0_basic_derive.yaml
+
+LPUART[1]:
+  _include:
+    - collect/usart/v4/g0_lpuart_ne.yaml
 
 VREFBUF:
   _strip: VREFBUF_
