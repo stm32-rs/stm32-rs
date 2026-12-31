@@ -105,6 +105,7 @@ Family-specific:
   * Modified RTC_PRER PREDIV_S bit width in stm32l0x0/x1/x2/x3 (#1332)
 
 * L4:
+  * Update archive to v1.9
   * Fix L412 LPTIM2, LPUART1, SPI1/2 and RCC interrupts and correct RCC SMENR register reset values (#1244)
 
 * L4+:
