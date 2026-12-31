@@ -2,5 +2,107 @@ _svd: ../svd/stm32c531.svd
 
 _clear_fields: "*"
 
-_include:
-  patches/c5_common.yaml
+_modify:
+  LPUART:
+    name: LPUART1
+
+ADC1:
+  _strip: ADC_
+
+ADCC12:
+  _strip: ADCC_
+
+COMP12: {}
+
+CRC:
+  _strip: CRC_
+
+CRS:
+  _strip: CRS_
+
+DAC1:
+  _strip: DAC_
+
+DBGMCU:
+  _strip: DBGMCU_
+
+EXTI:
+  _strip: EXTI_
+
+FLASH:
+  _strip: FLASH_
+
+GPIO[ABC]:
+  _strip: GPIO_
+
+HASH:
+  _strip: HASH_
+
+I2C1:
+  _strip: I2C_
+
+I3C1:
+  _strip: I3C_
+
+ICACHE:
+  _strip: ICACHE_
+
+IWDG:
+  _strip: IWDG_
+
+LPDMA[12]:
+  _strip: LPDMA_
+
+LPTIM1:
+  _strip: LPTIM_
+
+LPUART1:
+  _strip: LPUART_
+
+OPAMP1: {}
+
+PWR:
+  _strip: PWR_
+
+RAMCFG:
+  _strip: RAMCFG_
+
+RCC:
+  _strip: RCC_
+
+RNG:
+  _strip: RNG_
+
+RTC:
+  _strip: RTC_
+
+SBS:
+  _strip: SBS_
+
+SPI1:
+  _strip: SPI_
+
+TAMP:
+  _strip: TAMP_
+
+TIM*:
+  _strip: TIM_
+
+TIM[18]: {}
+
+TIM2: {}
+
+TIM[67]: {}
+
+TIM12: {}
+
+TIM15: {}
+
+USART1:
+  _strip: USART_
+
+USB:
+  _strip: USB_
+
+WWDG:
+  _strip: WWDG_
