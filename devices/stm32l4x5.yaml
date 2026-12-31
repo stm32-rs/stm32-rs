@@ -108,7 +108,9 @@ DAC:
     - fields/dac/l45x.yaml
     - collect/dac/v3.yaml
 
-DBGMCU: {}
+DBGMCU:
+  _include:
+    - patches/dbgmcu/l4_idcode.yaml
 
 DFSDM:
   _strip: DFSDM_
@@ -289,7 +291,9 @@ SPI1:
 
 SWPMI1: {}
 
-SYSCFG: {}
+SYSCFG:
+  _include:
+    - patches/syscfg/l4_exticr.yaml
 
 TIM[18]:
   _include:
