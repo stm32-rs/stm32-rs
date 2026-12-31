@@ -55,6 +55,10 @@ DMA2:
     - fields/dma/v1.yaml
     - collect/dma/v1.yaml
 
+DMA[2]:
+  _include:
+    - collect/dma/v1_derive.yaml
+
 DMAMUX:
   _strip: DMAMUX_
   _include:

@@ -1,0 +1,20 @@
+CH%s:
+  _derive:
+    CR: DMA1.CH%s.CR
+    NDTR: DMA1.CH%s.NDTR
+    PAR: DMA1.CH%s.PAR
+    MAR: DMA1.CH%s.MAR
+
+ISR:
+  _derive:
+    GIF%s: DMA1.ISR.GIF%s
+    TCIF%s: DMA1.ISR.TCIF%s
+    HTIF%s: DMA1.ISR.HTIF%s
+    TEIF%s: DMA1.ISR.TEIF%s
+
+IFCR:
+  _derive:
+    CGIF%s: DMA1.IFCR.CGIF%s
+    CTCIF%s: DMA1.IFCR.CTCIF%s
+    CHTIF%s: DMA1.IFCR.CHTIF%s
+    CTEIF%s: DMA1.IFCR.CTEIF%s
